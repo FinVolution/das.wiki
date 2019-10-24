@@ -55,18 +55,6 @@ assertEquals(1, dao.update(builder));
 ## 注意
 缺省情况下SqlSever的查询会在FROM 表名后面加WITH （NOLOCK）。如果不希望读到可能出现的脏数据，请调用SqlBuilder的withLock()方法来标明不为查询添加WITH （NOLOCK）子句。
 
-## 版本差异
-2.1.0版本增加API
-```java
-public static SqlBuilder selectTop(int count, Object...columns)
-public SqlBuilder appendTemplate(String template, Parameter...parameters)
-public SqlBuilder appendBatchTemplate(String template, ParameterDefinition...parameterDefinitions)
-public SqlBuilder appendTemplateWhen(boolean required, String template, Parameter...parameters)
-public SqlBuilder appendBatchTemplateWhen(boolean required, String template, ParameterDefinition...parameterDefinitions)
-public SqlBuilder atPage(int pageNo, int pageSize)
-```
-具体用法详见下面的API说明
-
 # API使用说明
 ## 创建
 SqlBuilder的创建很简单，直接即可:
@@ -79,8 +67,11 @@ SqlBuilder的创建很简单，直接即可:
 `import static com.ppdai.das.client.SqlBuilder.*;`
 ### select
 添加SELECT 列名集合
+
 `public static SqlBuilder select(Object...columns)`
+
 示例
+
 ```
 select("A","B","C").build()
 select(PERSON.PeopleID, PERSON.Name).build();

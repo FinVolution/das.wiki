@@ -450,63 +450,192 @@ new SqlBuilder().leftBracket().build();
 结果
 
 (
-```### 
+```
+### rightBracket
+添加')'
 
-``
+`public SqlBuilder rightBracket()`
 示例
 ```java
+new SqlBuilder().rightBracket().build();
 
 结果
 
-```### 
+)
+```
+### bracket
+添加(片段)
 
-``
+`public SqlBuilder bracket(Object...segs)`
 示例
 ```java
+new SqlBuilder().bracket("AAA").build();
 
 结果
+
+(AAA)
+```
+### and
+添加AND
+
+`public SqlBuilder and()`
+
+示例
+
+```java
+new SqlBuilder().append(expression("aaa")).and().append(expression("bbb")).build();
+
+结果
+
+aaa AND bbb
+```
+### and(Expression exp)
+添加AND 表达式		
+
+`public SqlBuilder and(Expression exp)`
+
+示例
+
+```java
+
+new SqlBuilder().append(expression("aaa")).and(expression("bbb")).build();
+
+结果
+
+aaa AND bbb
+```
+### allOf
+添加多个表达式，用AND连接
+
+`public SqlBuilder allOf(Expression...exps)`
+
+示例
+
+```java
+new SqlBuilder().allOf(expression("aaa"), expression("bbb"), expression("ccc")).build();	
+
+结果
+
+aaa AND bbb AND ccc
+```
+### or
+添加OR
+
+`public SqlBuilder or()`
+
+示例
+
+```java
+new SqlBuilder().append(expression("aaa")).or().append(expression("bbb")).build();
+
+结果
+
+aaa OR bbb
+```
+### or(Expression exp)
+添加OR 表达式
+
+`public SqlBuilder or(Expression exp)`
+
+示例
+
+```java
+new SqlBuilder().append(expression("aaa")).or(expression("bbb")).build();
+
+结果
+
+aaa OR bbb
+```
+### anyOf
+添加多个表达式，用OR连接
+
+`public SqlBuilder anyOf(Expression...exps)`
+
+示例
+
+```java
+new SqlBuilder().anyOf(expression("aaa"), expression("bbb"), expression("ccc")).build();
+
+结果
+
+aaa OR bbb OR ccc
+```
+### not
+添加NOT
+
+`public SqlBuilder not()`
+
+示例
+
+```java
+new SqlBuilder().not().build();
+
+结果
+
+NOT
+```
+### not(Expression exp)
+添加NOT 表达式
+
+`public SqlBuilder not(Expression exp)`
+
+示例
+
+```java
+new SqlBuilder().not(expression("aaa")).build();
+
+结果
+
+NOT aaa
+```
+特殊SQL
+### includeAll
+添加1 = 1 AND
+
+`public SqlBuilder includeAll()`
+
+示例
+
+```java
+new SqlBuilder().includeAll().build();
+new SqlBuilder().includeAll().append(expression("aaa").when(false)).build();
+
+结果
+
+1=1 AND
+1=1
+```
+### excludeAll
+添加1<>1 OR
+
+`public SqlBuilder excludeAll()`
+
+示例
+
+```java
+new SqlBuilder().excludeAll().build();
+new SqlBuilder().excludeAll().append(expression("aaa").when(false)).build();
+
+结果
+
+1<>1 OR
+1<>1
+```
+### 
+
+
+``
+
+示例
+
+```java
+
+
+结果
+
 
 ```
 
-public SqlBuilder rightBracket()	添加')' 	new SqlBuilder().rightBracket().build();	)
-public SqlBuilder bracket(Object...segs)	添加(片段)	new SqlBuilder().bracket("AAA").build();	(AAA)
-public SqlBuilder and()	添加AND	
-new SqlBuilder().append(expression("aaa")).and().append(expression("bbb")).build();
-
-aaa AND bbb
-
-public SqlBuilder and(Expression exp)	添加AND 表达式	
-new SqlBuilder().append(expression("aaa")).and(expression("bbb")).build();
-
-aaa AND bbb
-public SqlBuilder allOf(Expression...exps)	添加多个表达式，用AND连接	new SqlBuilder().allOf(expression("aaa"), expression("bbb"), expression("ccc")).build();	aaa AND bbb AND ccc
-public SqlBuilder or()	添加OR	new SqlBuilder().append(expression("aaa")).or().append(expression("bbb")).build();	aaa OR bbb
-public SqlBuilder or(Expression exp)	添加OR 表达式	new SqlBuilder().append(expression("aaa")).or(expression("bbb")).build();	aaa OR bbb
-public SqlBuilder anyOf(Expression...exps)	添加多个表达式，用OR连接	new SqlBuilder().anyOf(expression("aaa"), expression("bbb"), expression("ccc")).build();	aaa OR bbb OR ccc
-public SqlBuilder not()	添加NOT	new SqlBuilder().not().build();	NOT
-public SqlBuilder not(Expression exp)	添加NOT 表达式	new SqlBuilder().not(expression("aaa")).build();	NOT aaa
-特殊SQL
-
-方法名	说明	示例	结果
-public SqlBuilder includeAll()	
-添加1 = 1 AND
-
-new SqlBuilder().includeAll().build();
-
-new SqlBuilder().includeAll().append(expression("aaa").when(false)).build();
-
-1=1 AND
-
-1=1
-
-public SqlBuilder excludeAll()	添加1<>1 OR	
-new SqlBuilder().excludeAll().build();
-
-new SqlBuilder().excludeAll().append(expression("aaa").when(false)).build();
-
-1<>1 OR
-
-1<>1
 
 条件语句IN
 用于向WHERE语句中的IN条件语句。

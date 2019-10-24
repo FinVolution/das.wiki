@@ -87,27 +87,40 @@ SELECT person.PeopleID, person.Name, person.CityID, person.ProvinceID, person.Co
 `public static SqlBuilder selectAll()`
 
 示例
+
 ```
 selectAll();
+
 结果
+
 SELECT *
 ```
 ### selectCount
 添加SELECT count(1)
+
 `public static SqlBuilder selectCount()`
+
 示例
+
 ```java
 selectCount()
+
 结果
+
 SELECT count(1)
 ```
 ### selectDistinct
 添加SELECT DISTINCT 列名集合
+
 `public static SqlBuilder selectDistinct(Object...columns)`
+
 示例
+
 ```java
 selectDistinct(PERSON.PeopleID)
+
 结果
+
 SELECT DISTINCT person.PeopleID
 ```
 ### selectTop
@@ -116,6 +129,7 @@ SELECT DISTINCT person.PeopleID
 `public static SqlBuilder selectTop(int count, Object...columns)`
 
 示例
+
 ```java
 selectTop(3, PERSON.PeopleID, PERSON.Name)
 
@@ -125,38 +139,58 @@ SELECT TOP 3 person.PeopleID, person.Name
 ```
 ### selectAllFrom
 添加SELECT table的所有列
+
 `public static SqlBuilder selectAllFrom(TableDefinition table)`
+
 示例
+
 ```java
 selectAllFrom(PERSON)
+
 结果
+
 SELECT person.PeopleID, person.Name, person.CityID, person.ProvinceID, person.CountryID, person.DataChange_LastTime FROM person
 ```
 ### insertInto
 添加INSERT INTO table （列名集合）
+
 `public static SqlBuilder insertInto(TableDefinition table, ColumnDefinition...columns)`
+
 示例
+
 ```java
 insertInto(p, p.CityID, p.CountryID)
+
 结果
+
 INSERT INTO person (person.CityID, person.CountryID)
 ```
 ### update
 添加UPDATE table
+
 `public static SqlBuilder update(TableDefinition table)`
+
 示例
+
 ```java
 update(Person.PERSON)
+
 结果
+
 UPDATE person
 ```
 ### deleteFrom
 添加DELETE FROM table
+
 `public static SqlBuilder deleteFrom(Object table)`
+
 示例
+
 ```java
 deleteFrom(Person.PERSON)
+
 结果
+
 DELETE FROM person
 ```
 
@@ -164,8 +198,11 @@ DELETE FROM person
 用于添加任意的SQL片段
 ### append
 添加多个SQL片段
+
 `public SqlBuilder append(Object...segs)`
+
 示例
+
 ```java
 builder.append("ABC");
 assertEquals("ABC", builder.build());
@@ -177,17 +214,22 @@ builder.append("ABC", select(PERSON.CityID).from(PERSON));
 assertEquals("ABC SELECT person.CityID FROM person", builder.build());
 ```
 ### appendTemplate
-	
 添加SQL模板（带参数占位符？的SQL语句）和参数
+
 `public SqlBuilder appendTemplate(String template, Parameter...parameters)`
+
 示例
+
 ```java
 appendTemplate("LIMIT ?, ?", Parameter.integerOf("", start), Parameter.integerOf("", count));
 ```
 ### appendBatchTemplate
 添加用于批处理的SQL模板（带参数占位符？的SQL语句）和参数定义
+
 `public SqlBuilder appendBatchTemplate(String template, ParameterDefinition...parameterDefinitions)`
+
 示例
+
 ```java
 ParameterDefinition start = xxx;
 ParameterDefinition count = xxx;
@@ -195,8 +237,11 @@ appendBatchTemplate("LIMIT ?, ?", start, count);
 ```
 ### appendWhen
 在reqired为真时才添加后继的SQL片段
+
 `public SqlBuilder appendWhen(boolean required, Object...segs)`
+
 示例
+
 ```java
 builder.appendWhen(true, "ABC", "DEF");
 assertEquals("ABC DEF", builder.build());
@@ -207,32 +252,44 @@ assertEquals("", builder.build());
 ```
 ### appendTemplateWhen
 在reqired为真时才添加SQL模板（带参数占位符？的SQL语句）和参数
+
 `public SqlBuilder appendTemplateWhen(boolean required, String template, Parameter...parameters)`
+
 示例
+
 ```java
 appendTemplateWhen(true, "ABC ?", Parameter.integerOf("aaa", 111));
 ```
 ### appendBatchTemplateWhen
 在reqired为真时才添加用于批处理的SQL模板（带参数占位符？的SQL语句）和参数定义
+
 `public SqlBuilder appendBatchTemplateWhen(boolean required, String template, ParameterDefinition...parameterDefinitions)`
+
 示例
+
 ```java
 SqlBuilder builder = new SqlBuilder();
 builder.appendBatchTemplateWhen(true, "ABC ?", ParameterDefinition.integerVar("aaa"));
 assertEquals("ABC ?", builder.build(ctx));
 ```
 ### appendWith
-添加多个SQL片段，并用给定的separator分隔	
+添加多个SQL片段，并用给定的separator分隔
+
 `public SqlBuilder appendWith(Text separator, Object...segs)`
+
 示例
+
 ```java
 builder.appendWith(text("|"), "ABC", "DEF", "XYZ");
 assertEquals("ABC | DEF | XYZ", builder.build());
 ```
 ### appendWithWhen
-在reqired为真时，添加多个SQL片段，并用给定的separator分隔	
+在reqired为真时，添加多个SQL片段，并用给定的separator分隔
+
 `public SqlBuilder appendWithWhen(boolean required, Text separator, Object...segs)`
+
 示例
+
 ```java
 builder.appendWithWhen(true, text("|"), "ABC", "DEF", "XYZ");
 assertEquals("ABC | DEF | XYZ", builder.build());
@@ -240,17 +297,23 @@ assertEquals("ABC | DEF | XYZ", builder.build());
 builder.appendWithWhen(false, text("|"), "ABC", "DEF", "XYZ");
 assertEquals("", builder.build());```
 ### appendPlaceHolder
-添加指定个数的参数占位符‘？’，并用‘，’隔开	
+添加指定个数的参数占位符‘？’，并用‘，’隔开
+
 `public SqlBuilder appendPlaceHolder(int count)`
+
 示例
+
 ```java
 builder.appendPlaceHolder(5);
 assertEquals("?, ?, ?, ?, ?", builder.build());
 ```
 ### appendPlaceHolderWhen
-在reqired为真时，添加指定个数的参数占位符‘？’，并用‘，’隔开	
+在reqired为真时，添加指定个数的参数占位符‘？’，并用‘，’隔开
+
 `public SqlBuilder appendPlaceHolderWhen(boolean required, int count)`
+
 示例
+
 ```java
 builder.appendPlaceHolderWhen(true, 5);
 assertEquals("?, ?, ?, ?, ?", builder.build());
@@ -264,8 +327,11 @@ assertEquals("", builder.build());
 增删改查相关
 ### from
 添加FROM 表名集合
+
 `public SqlBuilder from(Object...tables)`
+
 示例
+
 ```java
 new SqlBuilder().from("ABC").build();
 new SqlBuilder().from(PERSON).build();
@@ -279,8 +345,11 @@ FROM person p
 ```
 ### values
 添加VALUES（‘，’号分隔的片段集合）
+
 `public SqlBuilder values(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().values(p.CityID.of(100), p.CountryID.of(200)).build();
 
@@ -290,8 +359,11 @@ VALUES (?, ?)
 ```
 ### set
 添加SET（‘，’号分隔的片段集合）
+
 `public SqlBuilder set(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().set(p.Name.eq("Tom"), p.CountryID.eq(100)  ).build();
 
@@ -301,8 +373,11 @@ SET person.Name = ?, person.CountryID = ?
 ```
 ### where
 添加WHERE和多个条件片段
+
 `public SqlBuilder where(Object...conditions)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID).from(p, PERSON).where(p.CityID.equal(PERSON.CityID), AND, p.PeopleID.greaterThan(PERSON.CountryID)).build();
 
@@ -312,8 +387,11 @@ SELECT p.PeopleID FROM person p, person WHERE p.CityID = person.CityID AND p.Peo
 ```
 ### groupBy
 添加GROUP BY 列名集合
+
 `public SqlBuilder groupBy(Object...columns)`
+
 示例
+
 ```java
 new SqlBuilder().groupBy(p.CountryID, p.DataChange_LastTime).build();
 
@@ -323,8 +401,11 @@ GROUP BY p.CountryID, p.DataChange_LastTime
 ```
 ### having
 添加HAVING 条件集合
+
 `public SqlBuilder having(Object...conditions)`
+
 示例
+
 ```java
 new SqlBuilder().having(p.CityID.equal(nameNV), AND, p.PeopleID.greaterThan(nameV)).build();
 
@@ -334,8 +415,11 @@ HAVING p.CityID = T.nameNV AND p.PeopleID > T.nameV
 ```
 ### orderBy
 添加ORDER BY 列名集合
+
 `public SqlBuilder orderBy(Object...columns)`
+
 示例
+
 ```java
 new SqlBuilder().orderBy(p.CountryID, nameNV).build();
 new SqlBuilder().orderBy(p.CountryID.desc(), nameNV.desc()).build();
@@ -348,8 +432,11 @@ ORDER BY p.CountryID DESC, T.nameNV DESC
 ## 表join相关
 ### join
 join
+
 `public SqlBuilder join(Object...segs)`
+
 示例
+
 ```java
 PersonDefinition p = PERSON.as("p");
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).join().build();
@@ -359,9 +446,12 @@ new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).join().build();
 SELECT p.PeopleID, p.Name, p.CityID FROM person p JOIN
 ```
 ### innerJoin
-innerJoin	
+innerJoin
+
 `public SqlBuilder innerJoin(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).innerJoin(PERSON.as("t")).build();
 
@@ -371,8 +461,11 @@ SELECT p.PeopleID, p.Name, p.CityID FROM person p INNER JOIN person t
 ```
 ### fullJoin
 fullJoin
+
 `public SqlBuilder fullJoin(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).fullJoin(PERSON.as("t")).build();	
 
@@ -382,8 +475,11 @@ SELECT p.PeopleID, p.Name, p.CityID FROM person p FULL JOIN person t
 ```
 ### leftJoin
 leftJoin
+
 `public SqlBuilder leftJoin(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).leftJoin(PERSON.as("t")).build();	
 
@@ -393,8 +489,11 @@ SELECT p.PeopleID, p.Name, p.CityID FROM person p LEFT JOIN person t
 ```
 ### rightJoin
 rightJoin
+
 `public SqlBuilder rightJoin(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).rightJoin(PERSON.as("t")).build();
 
@@ -404,8 +503,11 @@ SELECT p.PeopleID, p.Name, p.CityID FROM person p RIGHT JOIN person t
 ```
 ### crossJoin
 crossJoin
+
 `public SqlBuilder crossJoin(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).crossJoin(PERSON.as("t")).build();
 
@@ -415,8 +517,11 @@ SELECT p.PeopleID, p.Name, p.CityID FROM person p CROSS JOIN person t
 ```
 ### on
 on
+
 `public SqlBuilder on(Object...conditions)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID, nameNV, nameV).from(p).join(t).on(p.CityID.equal(t.CityID)).build();
 
@@ -426,8 +531,11 @@ SELECT p.PeopleID, p.Name, p.CityID, T.nameNV, T.nameV FROM person p JOIN test T
 ```
 ### using
 using
+
 `public SqlBuilder using(AbstractColumn column)`
+
 示例
+
 ```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID, nameNV, nameV).from(p).join(t).using(p.CityID).build();
 
@@ -438,8 +546,11 @@ SELECT p.PeopleID, p.Name, p.CityID, T.nameNV, T.nameV FROM person p JOIN test T
 表达式相关
 ### leftBracket
 添加'('	
+
 `public SqlBuilder leftBracket()`
+
 示例
+
 ```java
 new SqlBuilder().leftBracket().build();
 
@@ -451,7 +562,9 @@ new SqlBuilder().leftBracket().build();
 添加')'
 
 `public SqlBuilder rightBracket()`
+
 示例
+
 ```java
 new SqlBuilder().rightBracket().build();
 
@@ -463,7 +576,9 @@ new SqlBuilder().rightBracket().build();
 添加(片段)
 
 `public SqlBuilder bracket(Object...segs)`
+
 示例
+
 ```java
 new SqlBuilder().bracket("AAA").build();
 

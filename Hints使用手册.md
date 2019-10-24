@@ -1,13 +1,44 @@
 # 简介
-Hints的目的是为数据库操作提供额外的参数，以方便对缺省情况之外的场景进行处理。
+`Hints`的目的是为数据库操作提供额外的参数，以方便对缺省情况之外的场景进行处理。
 
-Hints的设置相关API大部分是流式API，方便用户流畅操作
+`Hints`的设置相关API大部分是流式API，方便用户流畅操作
 
-## 实体操作相关
+# 数据库操作相关
 
-## Statement配置相关
+| 方法 | 说明 | 示例 |
+| -------- | -------- |-------- |
+| `insertWithId()` | 插入的时候使用用户在实体中给定的主键（目前SqlServer不支持该功能）| `dao.insert(p, hints().insertWithId())`|
+|`setIdBack()` |插入的时候把数据库生成的ID赋值给实体中的主键字段（目前SqlServer不支持该功能) |`dao.insert(p, hints().setIdBack())`|
+ 
+ 
 
-## 分库分表相关
+# 分库分表相关
 
-## 诊断相关
+| 方法 | 说明 | 示例 |
+| -------- | -------- |-------- |
+|`inShard(String shardId)`|指定操作所在的数据库分片|`pk = dao.queryByPk(pk, hints().inShard("1"))`|
+|`inShard(Integer shardId)`|指定操作所在的数据库分片（整形）|`pk = dao.queryByPk(pk, hints().inShard(1))`|
+|`shardValue(Object value)`|指定用于计算操作所在数据库分片的值|`pk = dao.queryByPk(pk, hints().shardValue(i))`|
+|`inTableShard(String tableShardId)`|指定操作所在的表分片|`dao.insert(p, hints().inTableShard("2"))`|
+|`inTableShard(Integer tableShardId)`|指定操作所在的表分片（整形）|`dao.insert(p, hints().inTableShard(2))`|
+|`tableShardValue(Object tableShardValue)`|指定用于计算操作所在表分片的值|`dao.insert(p, hints().tableShardValue("2"))`|
+ 
+ 
+ 
+#  监控相关
+利用`diagnose()`方法指定操作要记录详细步骤信息，可以看到Das生成的SQL语句。示例：
+```java
+Hints hints = Hints.hints();
+pk = dao.queryByPk(pk, hints.diagnose());
+DasDiagnose diag = hints.getDiagnose();
+System.out.println(diag);//可以看到生成的SQL语句
+```
 
+或者在`SqlBuilder`中使用：
+```java
+SqlBuilder sb = SqlBuilder.....
+Hints hints = sb.hints().diagnose();
+dao.query(sb);
+DasDiagnose diag = hints.getDiagnose();
+System.out.println(diag);//可以看到生成的SQL语句
+```

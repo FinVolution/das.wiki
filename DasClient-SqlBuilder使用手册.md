@@ -83,7 +83,9 @@ SELECT person.PeopleID, person.Name, person.CityID, person.ProvinceID, person.Co
 ```
 ### selectAll
 添加SELECT *
+
 `public static SqlBuilder selectAll()`
+
 示例
 ```
 selectAll();

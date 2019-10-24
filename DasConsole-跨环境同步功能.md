@@ -1,1 +1,20 @@
-![sys](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90-1.png)
+#### 同步功能是在实际部署时，可以把测试环境的配置同步到生产环境，方便项目上线，避免重复操作配置
+
+## 一、配置同步数据目标地址
+
+&nbsp;&nbsp;&nbsp;&nbsp; 在"application-dev.properties"配置文件里修改"openapi.help.das.sync.target"的值
+
+## 二、当openapi.sso.login.url地址不为空时，此功能可以使用 `注意`同步功能通常是跨环境使用的，同一地址同步数据会因为已存在而不能同步
+
+&nbsp;&nbsp;&nbsp;&nbsp; 1、url地址不为空时，das-console左侧栏会有'数据同步'按钮，如果为空则不显示如图所示
+
+![同步功能](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E5%90%8C%E6%AD%A5%E5%8A%9F%E8%83%BD-2.png)
+
+## 三、同步项目的一般操作顺序
+&nbsp;&nbsp;&nbsp;&nbsp; 1、先同步组信息，如果组已经存在则无需同步
+
+&nbsp;&nbsp;&nbsp;&nbsp; 2、然后同步项目所需的物理库，再更新物理库在当前环境的连接信息
+
+&nbsp;&nbsp;&nbsp;&nbsp; 3、再同步逻辑库和逻辑库映射
+
+&nbsp;&nbsp;&nbsp;&nbsp; 4、最后同步对应的项目

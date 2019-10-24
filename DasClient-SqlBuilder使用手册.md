@@ -750,77 +750,82 @@ new SqlBuilder().top(ParameterDefinition.integerVar("count"));
 ```java
 builder.atPage(range.getPageNo(), range.getPageSize());
 ```
-### 
-
-``
-
-示例
-
-```java
-
-```
-### 
-
-``
-
-示例
-
-```java
-
-```
-### 
-
-``
-
-示例
-
-```java
-
-```
-### 
-
-``
-
-示例
-
-```java
-
-```
-
-
-
-
-
-
-
-辅助方法
-方法名	说明	示例
-public SqlBuilder withLock()	
+### 辅助方法
+### withLock
 标记是否当数据库为SqlServer时，在SELECT FROM 表名后面添加WITH (NOLOCK)
-
 如果数据库是mysql则无效
 
+`public SqlBuilder withLock()`
+
+示例
+
+```java
 builder = selectAllFrom(p).where().allOf(p.PeopleID.eq(j+1)).into(Person.class).withLock();
-public Hints hints()	
+```
+### hints
 获得Hints对象
 
-new SqlBuilder().hints();
+`public Hints hints()`
 
-new SqlBuilder().includeAll().append(expression("aaa").when(false)).build();
-
-public <T> SqlBuilder into(Class<T> clazz)	设置要映射的实体类，包括表实体或查询实体	new SqlBuilder().into(Person.class)
-public <T> SqlBuilder intoMap()	设置查询结果为Map	new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).where().allOf(p.PeopleID.eq(k+1)).intoMap();
-public <T> SqlBuilder intoObject()	设置查询结果为简单类型，对应单列查询	builder.select(p.PeopleID, p.Name, p.CityID).from(p).where().allOf(p.PeopleID.eq(k+1)).intoMap();
-public Class<?> getEntityType()	获取被映射的类	DasClient内部使用
-public String build()	生成缺省的SQL语句	测试用，无分库分表处理
-public String build(BuilderContext context)	生成最终SQL语句	DasClient内部使用
-public List<ParameterDefinition> buildDefinitions()	生成参数定义	DasClient内部使用
-public List<Parameter> buildParameters()	生成参数	DasClient内部使用
 示例
-SqlBuilder用于DasClient的接口中，主要在query和update方法里。
+
+```java
+new SqlBuilder().hints();
+```
+### into
+设置要映射的实体类，包括表实体或查询实体
+
+`public <T> SqlBuilder into(Class<T> clazz)`
+
+示例
+
+```java
+new SqlBuilder().into(Person.class)
+```
+### intoMap
+设置查询结果为Map
+
+`public <T> SqlBuilder intoMap()`
+
+示例
+
+```java
+new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).where().allOf(p.PeopleID.eq(k+1)).intoMap();
+```
+### intoObject
+设置查询结果为简单类型，对应单列查询
+
+`public <T> SqlBuilder intoObject()`
+
+示例
+
+```java
+builder.select(p.PeopleID, p.Name, p.CityID).from(p).where().allOf(p.PeopleID.eq(k+1)).intoMap();
+```
+### 内部使用方法
+
+``
+
+示例
+
+```java
+获取被映射的类：
+public Class<?> getEntityType()	
+生成缺省的SQL语句	测试用，无分库分表处理
+public String build()	
+生成最终SQL语句
+public String build(BuilderContext context)
+生成参数定义
+public List<ParameterDefinition> buildDefinitions()
+生成参数
+public List<Parameter> buildParameters()
+```
+## 综合示例 
+SqlBuilder用于DasClient的接口中，主要在query和update方法里
 
 假设有张表为Person，结构如下
 
+```java
 @Table(name="person")
 public class Person {
     public static final PersonDefinition PERSON = new PersonDefinition();
@@ -903,12 +908,12 @@ public class Person {
 		this.dataChange_LastTime = dataChange_LastTime;
 	}
 }
-
+```
 
 包含4条记录，主键从1到4：
 
-Query
-
+#### query
+```
     @Test
     public void testQuery() throws Exception {
         PersonDefinition p = Person.PERSON;
@@ -927,12 +932,9 @@ Query
         }
     }
 
-
-
-Update
-
-包括insert，delete和update：
-
+```
+#### insert
+```
     @Test
     public void testInsertBuilder() throws Exception {
         PersonDefinition p = Person.PERSON;
@@ -951,6 +953,12 @@ Update
             assertEquals(k+200, pk.getCityID().intValue());
         }
     }
+
+```
+
+#### update 
+
+```java
     @Test
     public void testUpdateBuilder() throws Exception {
         PersonDefinition p = Person.PERSON;
@@ -967,6 +975,11 @@ Update
             assertEquals(200, pk.getCityID().intValue());
         }
     }
+```
+
+#### delete
+
+```java
     @Test
     public void testDeleteBuilder() throws Exception {
         PersonDefinition p = Person.PERSON;
@@ -979,3 +992,4 @@ Update
             assertNull(dao.queryByPk(pk));
         }
     }
+```

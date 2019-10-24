@@ -292,61 +292,91 @@ new SqlBuilder().values(p.CityID.of(100), p.CountryID.of(200)).build();
 
 VALUES (?, ?)
 ```
-### 
-
-``
+### set
+添加SET（‘，’号分隔的片段集合）
+`public SqlBuilder set(Object...segs)`
 示例
 ```java
+new SqlBuilder().set(p.Name.eq("Tom"), p.CountryID.eq(100)  ).build();
 
 结果
 
-
+SET person.Name = ?, person.CountryID = ?
 ```
-### 
-
-``
+### where
+添加WHERE和多个条件片段
+`public SqlBuilder where(Object...conditions)`
 示例
 ```java
+new SqlBuilder().select(p.PeopleID).from(p, PERSON).where(p.CityID.equal(PERSON.CityID), AND, p.PeopleID.greaterThan(PERSON.CountryID)).build();
 
 结果
 
-
+SELECT p.PeopleID FROM person p, person WHERE p.CityID = person.CityID AND p.PeopleID > person.CountryID
 ```
-### 
-
-``
+### groupBy
+添加GROUP BY 列名集合
+`public SqlBuilder groupBy(Object...columns)`
 示例
 ```java
+new SqlBuilder().groupBy(p.CountryID, p.DataChange_LastTime).build();
 
 结果
 
-
+GROUP BY p.CountryID, p.DataChange_LastTime
 ```
-### 
-
-``
+### having
+添加HAVING 条件集合
+`public SqlBuilder having(Object...conditions)`
 示例
 ```java
+new SqlBuilder().having(p.CityID.equal(nameNV), AND, p.PeopleID.greaterThan(nameV)).build();
 
 结果
 
+HAVING p.CityID = T.nameNV AND p.PeopleID > T.nameV
 ```
-
-
-
-
-public SqlBuilder set(Object...segs)	添加SET（‘，’号分隔的片段集合）	new SqlBuilder().set(p.Name.eq("Tom"), p.CountryID.eq(100)  ).build();	SET person.Name = ?, person.CountryID = ?
-public SqlBuilder where(Object...conditions)	添加WHERE和多个条件片段	new SqlBuilder().select(p.PeopleID).from(p, PERSON).where(p.CityID.equal(PERSON.CityID), AND, p.PeopleID.greaterThan(PERSON.CountryID)).build();	SELECT p.PeopleID FROM person p, person WHERE p.CityID = person.CityID AND p.PeopleID > person.CountryID
-public SqlBuilder groupBy(Object...columns)	添加GROUP BY 列名集合	new SqlBuilder().groupBy(p.CountryID, p.DataChange_LastTime).build();	GROUP BY p.CountryID, p.DataChange_LastTime
-public SqlBuilder having(Object...conditions)	添加HAVING 条件集合	new SqlBuilder().having(p.CityID.equal(nameNV), AND, p.PeopleID.greaterThan(nameV)).build();	HAVING p.CityID = T.nameNV AND p.PeopleID > T.nameV
-public SqlBuilder orderBy(Object...columns)	添加ORDER BY 列名集合	
+### orderBy
+添加ORDER BY 列名集合
+`public SqlBuilder orderBy(Object...columns)`
+示例
+```java
 new SqlBuilder().orderBy(p.CountryID, nameNV).build();
-
 new SqlBuilder().orderBy(p.CountryID.desc(), nameNV.desc()).build();
 
-ORDER BY p.CountryID ASC, T.nameNV ASC
+结果
 
+ORDER BY p.CountryID ASC, T.nameNV ASC
 ORDER BY p.CountryID DESC, T.nameNV DESC
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+```
+
 
 表join相关
 

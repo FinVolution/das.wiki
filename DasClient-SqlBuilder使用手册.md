@@ -119,14 +119,17 @@ SELECT DISTINCT person.PeopleID
 ```
 ### selectTop
 添加SELECT TOP 列名集合
+
 `public static SqlBuilder selectTop(int count, Object...columns)`
+
 示例
 ```java
 selectTop(3, PERSON.PeopleID, PERSON.Name)
-结果
-```
-SELECT TOP 3 person.PeopleID, person.Name
 
+结果
+
+SELECT TOP 3 person.PeopleID, person.Name
+```
 ### selectAllFrom
 添加SELECT table的所有列
 `public static SqlBuilder selectAllFrom(TableDefinition table)`
@@ -647,43 +650,149 @@ WHERE CountryID in (?,?,?) ，实参[0, 2, 3]
 示例
 
 ```java
-
 new SqlBuilder().appendTemplate("where CountryID in(?)",  Parameter.integerOf("", Arrays.asList(0,2,3)));
-
-在where方法中添加IN子句
 
 结果
 
 WHERE CountryID In (?,?,?) ，实参[0, 2, 3]
 ```
 
-分页
+### 分页
 注意，分页不是标准SQL语法，请按照实际数据库选择具体的实现
 
-方法名	说明	示例
-public SqlBuilder limit(int start, int count)	
+### limit
 MySql特定分页，指定开始记录和范围大小的实际值
 
-注意分页必须和order by一起使用，否则永远返回前count个记录
+`public SqlBuilder limit(int start, int count)`
 
+示例
+
+```java
 new SqlBuilder().limit(10, 20);
+```
+### limit
+MySql特定分页，指定开始记录和范围大小的参数定义
 
-public SqlBuilder limit(ParameterDefinition start, ParameterDefinition count)	MySql特定分页，指定开始记录和范围大小的参数定义	new SqlBuilder().limit(ParameterDefinition.integerVar("start"), ParameterDefinition.integerVar("count"));
-public SqlBuilder limit(int count)	
+`public SqlBuilder limit(ParameterDefinition start, ParameterDefinition count)`
+
+示例
+
+```java
+new SqlBuilder().limit(ParameterDefinition.integerVar("start"), ParameterDefinition.integerVar("count"));
+```
+### limit(int count)
 MySql取头count个记录，count为范围的实际值
 
+`public SqlBuilder limit(int count)`
+
+示例
+
+```java
 new SqlBuilder().limit(10);
-public SqlBuilder limit(ParameterDefinition count)	MySql取头count个记录，count为参数定义	new SqlBuilder().limit(ParameterDefinition.integerVar("count"));
-public SqlBuilder offset(int start, int count)	MS SqlServer特定分页，指定开始记录和范围大小的实际值	new SqlBuilder().offset(10, 20);
-public SqlBuilder offset(ParameterDefinition start, ParameterDefinition count)	MS SqlServer特定分页，指定开始记录和范围大小	new SqlBuilder().offset(ParameterDefinition.integerVar("start"), ParameterDefinition.integerVar("count"));
-public SqlBuilder top(int start)	MS SqlServer取头几条数据，count为范围的实际值	new SqlBuilder().top(10);
-public SqlBuilder top(ParameterDefinition start)	MS SqlServer取头几条数据，count为参数定义	new SqlBuilder().top(ParameterDefinition.integerVar("count"));
-public SqlBuilder atPage(int pageNo, int pageSize)	
+```
+### limit(ParameterDefinition count)
+MySql取头count个记录，count为参数定义
+
+`public SqlBuilder limit(ParameterDefinition count)`
+
+示例
+
+```java
+new SqlBuilder().limit(ParameterDefinition.integerVar("count"));
+```
+### offset
+MS SqlServer特定分页，指定开始记录和范围大小的实际值
+
+`public SqlBuilder offset(int start, int count)`
+
+示例
+
+```java
+new SqlBuilder().offset(10, 20);
+```
+### offset
+MS SqlServer特定分页，指定开始记录和范围大小
+
+`public SqlBuilder offset(ParameterDefinition start, ParameterDefinition count)`
+
+示例
+
+```java
+new SqlBuilder().offset(ParameterDefinition.integerVar("start"), ParameterDefinition.integerVar("count"));
+```
+### top
+MS SqlServer取头几条数据，count为范围的实际值
+
+`public SqlBuilder top(int start)`
+
+示例
+
+```java
+new SqlBuilder().top(10);
+```
+### top(ParameterDefinition start)
+MS SqlServer取头几条数据，count为参数定义
+
+`public SqlBuilder top(ParameterDefinition start)`
+
+示例
+
+```java
+new SqlBuilder().top(ParameterDefinition.integerVar("count"));
+```
+### atPage
 通用的分页方法，pageNo从1开始
 
-ppdai-das-client-2.1.0以上版本
+`public SqlBuilder atPage(int pageNo, int pageSize)`
 
+示例
+
+```java
 builder.atPage(range.getPageNo(), range.getPageSize());
+```
+### 
+
+``
+
+示例
+
+```java
+
+```
+### 
+
+``
+
+示例
+
+```java
+
+```
+### 
+
+``
+
+示例
+
+```java
+
+```
+### 
+
+``
+
+示例
+
+```java
+
+```
+
+
+
+
+
+
+
 辅助方法
 方法名	说明	示例
 public SqlBuilder withLock()	

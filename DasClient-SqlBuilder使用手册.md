@@ -621,41 +621,41 @@ new SqlBuilder().excludeAll().append(expression("aaa").when(false)).build();
 1<>1 OR
 1<>1
 ```
-### 
 
+条件语句IN
+用于向WHERE语句中的IN条件语句，有两种方式
+### AbstractColumn.in(java.util.List<?>)
+在where方法中添加IN子句
 
-``
+`public AbstractColumn.in(java.util.List<?>)`
+
+示例
+
+```java
+new SqlBuilder().where(Person.PERSON.CountryID.in(Arrays.asList(0,2,3)));
+
+结果
+
+WHERE CountryID in (?,?,?) ，实参[0, 2, 3]
+```
+### appendTemplate	
+在appendTemplate方法中添加IN子句
+如例所示，在SQL的in子句中只需要传入一个?占位符。DAS会根据传入的实参长度自动处理。
+
+`public SqlBuilder appendTemplate()`
 
 示例
 
 ```java
 
+new SqlBuilder().appendTemplate("where CountryID in(?)",  Parameter.integerOf("", Arrays.asList(0,2,3)));
+
+在where方法中添加IN子句
 
 结果
 
-
-```
-
-
-条件语句IN
-用于向WHERE语句中的IN条件语句。
-
-方法名	说明	示例	结果
-public AbstractColumn.in(java.util.List<?>)	
-在where方法中添加IN子句
-
-new SqlBuilder().where(Person.PERSON.CountryID.in(Arrays.asList(0,2,3)));
-
-WHERE CountryID in (?,?,?) ，实参[0, 2, 3]
-
-public SqlBuilder appendTemplate()	
-在appendTemplate方法中添加IN子句。
-
-(灯泡亮)如例所示，在SQL的in子句中只需要传入一个?占位符。DAS会根据传入的实参长度自动处理。
-
-new SqlBuilder().appendTemplate("where CountryID in(?)",  Parameter.integerOf("", Arrays.asList(0,2,3)));
-
 WHERE CountryID In (?,?,?) ，实参[0, 2, 3]
+```
 
 分页
 注意，分页不是标准SQL语法，请按照实际数据库选择具体的实现

@@ -349,69 +349,125 @@ new SqlBuilder().orderBy(p.CountryID.desc(), nameNV.desc()).build();
 ORDER BY p.CountryID ASC, T.nameNV ASC
 ORDER BY p.CountryID DESC, T.nameNV DESC
 ```
-### 
-
-``
+## 表join相关
+### join
+join
+`public SqlBuilder join(Object...segs)`
 示例
 ```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-
-
-表join相关
-
-方法名	说明	示例	结果
-public SqlBuilder join(Object...segs)	添加SELECT 列名集合	
 PersonDefinition p = PERSON.as("p");
-
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).join().build();
 
+结果
+
 SELECT p.PeopleID, p.Name, p.CityID FROM person p JOIN
-public SqlBuilder innerJoin(Object...segs)	
-new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).innerJoin(PERSON.as("t")).build();	SELECT p.PeopleID, p.Name, p.CityID FROM person p INNER JOIN person t
-public SqlBuilder fullJoin(Object...segs)	
-new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).fullJoin(PERSON.as("t")).build();	SELECT p.PeopleID, p.Name, p.CityID FROM person p FULL JOIN person t
-public SqlBuilder leftJoin(Object...segs)	
-new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).leftJoin(PERSON.as("t")).build();	SELECT p.PeopleID, p.Name, p.CityID FROM person p LEFT JOIN person t
-public SqlBuilder rightJoin(Object...segs)	
-new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).rightJoin(PERSON.as("t")).build();	SELECT p.PeopleID, p.Name, p.CityID FROM person p RIGHT JOIN person t
-public SqlBuilder crossJoin(Object...segs)	
-new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).crossJoin(PERSON.as("t")).build(); 	SELECT p.PeopleID, p.Name, p.CityID FROM person p CROSS JOIN person t
-public SqlBuilder on(Object...conditions)	
+```
+### innerJoin
+innerJoin	
+`public SqlBuilder innerJoin(Object...segs)`
+示例
+```java
+new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).innerJoin(PERSON.as("t")).build();
+
+结果
+
+SELECT p.PeopleID, p.Name, p.CityID FROM person p INNER JOIN person t
+```
+### fullJoin
+fullJoin
+`public SqlBuilder fullJoin(Object...segs)`
+示例
+```java
+new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).fullJoin(PERSON.as("t")).build();	
+
+结果
+
+SELECT p.PeopleID, p.Name, p.CityID FROM person p FULL JOIN person t
+```
+### leftJoin
+leftJoin
+`public SqlBuilder leftJoin(Object...segs)`
+示例
+```java
+new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).leftJoin(PERSON.as("t")).build();	
+
+结果
+
+SELECT p.PeopleID, p.Name, p.CityID FROM person p LEFT JOIN person t
+```
+### rightJoin
+rightJoin
+`public SqlBuilder rightJoin(Object...segs)`
+示例
+```java
+new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).rightJoin(PERSON.as("t")).build();
+
+结果
+
+SELECT p.PeopleID, p.Name, p.CityID FROM person p RIGHT JOIN person t
+```
+### crossJoin
+crossJoin
+`public SqlBuilder crossJoin(Object...segs)`
+示例
+```java
+new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).crossJoin(PERSON.as("t")).build();
+
+结果
+
+SELECT p.PeopleID, p.Name, p.CityID FROM person p CROSS JOIN person t
+```
+### on
+on
+`public SqlBuilder on(Object...conditions)`
+示例
+```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID, nameNV, nameV).from(p).join(t).on(p.CityID.equal(t.CityID)).build();
 
+结果
+
 SELECT p.PeopleID, p.Name, p.CityID, T.nameNV, T.nameV FROM person p JOIN test T ON p.CityID = t.CityID
-public SqlBuilder using(AbstractColumn column)	
+```
+### using
+using
+`public SqlBuilder using(AbstractColumn column)`
+示例
+```java
 new SqlBuilder().select(p.PeopleID, p.Name, p.CityID, nameNV, nameV).from(p).join(t).using(p.CityID).build();
 
-SELECT p.PeopleID, p.Name, p.CityID, T.nameNV, T.nameV FROM person p JOIN test T USING (CityID)
-表达式相关
+结果
 
-方法名	说明	示例	结果
-public SqlBuilder leftBracket()	添加'('	
+SELECT p.PeopleID, p.Name, p.CityID, T.nameNV, T.nameV FROM person p JOIN test T USING (CityID)
+```
+表达式相关
+### leftBracket
+添加'('	
+`public SqlBuilder leftBracket()`
+示例
+```java
 new SqlBuilder().leftBracket().build();
 
+结果
+
 (
+```### 
+
+``
+示例
+```java
+
+结果
+
+```### 
+
+``
+示例
+```java
+
+结果
+
+```
+
 public SqlBuilder rightBracket()	添加')' 	new SqlBuilder().rightBracket().build();	)
 public SqlBuilder bracket(Object...segs)	添加(片段)	new SqlBuilder().bracket("AAA").build();	(AAA)
 public SqlBuilder and()	添加AND	

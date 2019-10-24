@@ -803,21 +803,18 @@ new SqlBuilder().select(p.PeopleID, p.Name, p.CityID).from(p).where().allOf(p.Pe
 builder.select(p.PeopleID, p.Name, p.CityID).from(p).where().allOf(p.PeopleID.eq(k+1)).intoMap();
 ```
 ### 内部使用方法
-
-``
-
-示例
+以下为DasClient内部使用方法，这里简要介绍一下，用户可以不用关心
 
 ```java
-获取被映射的类：
+//获取被映射的类：
 public Class<?> getEntityType()	
-生成缺省的SQL语句	测试用，无分库分表处理
+//生成缺省的SQL语句	测试用，无分库分表处理
 public String build()	
-生成最终SQL语句
+//生成最终SQL语句
 public String build(BuilderContext context)
-生成参数定义
+//生成参数定义
 public List<ParameterDefinition> buildDefinitions()
-生成参数
+//生成参数
 public List<Parameter> buildParameters()
 ```
 ## 综合示例 

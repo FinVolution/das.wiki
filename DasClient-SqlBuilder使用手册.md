@@ -188,167 +188,153 @@ assertEquals("ABC SELECT person.CityID FROM person", builder.build());
 ```java
 appendTemplate("LIMIT ?, ?", Parameter.integerOf("", start), Parameter.integerOf("", count));
 ```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-### 
-
-``
-示例
-```java
-
-结果
-
-```
-
-
-
-public SqlBuilder appendBatchTemplate(String template, ParameterDefinition...parameterDefinitions)	
+### appendBatchTemplate
 添加用于批处理的SQL模板（带参数占位符？的SQL语句）和参数定义
-
-ppdai-das-client-2.1.0以上版本
-
+`public SqlBuilder appendBatchTemplate(String template, ParameterDefinition...parameterDefinitions)`
+示例
+```java
 ParameterDefinition start = xxx;
-
 ParameterDefinition count = xxx;
-
 appendBatchTemplate("LIMIT ?, ?", start, count);
-
-public SqlBuilder appendWhen(boolean required, Object...segs)	在reqired为真时才添加后继的SQL片段	
+```
+### appendWhen
+在reqired为真时才添加后继的SQL片段
+`public SqlBuilder appendWhen(boolean required, Object...segs)`
+示例
+```java
 builder.appendWhen(true, "ABC", "DEF");
 assertEquals("ABC DEF", builder.build());
 
 builder.appendWhen(false, "ABC", "DEF");
 
 assertEquals("", builder.build());
-
-public SqlBuilder appendTemplateWhen(boolean required, String template, Parameter...parameters)	
+```
+### appendTemplateWhen
 在reqired为真时才添加SQL模板（带参数占位符？的SQL语句）和参数
-
-ppdai-das-client-2.1.0以上版本
-
+`public SqlBuilder appendTemplateWhen(boolean required, String template, Parameter...parameters)`
+示例
+```java
 appendTemplateWhen(true, "ABC ?", Parameter.integerOf("aaa", 111));
-public SqlBuilder appendBatchTemplateWhen(boolean required, String template, ParameterDefinition...parameterDefinitions)	
+```
+### appendBatchTemplateWhen
 在reqired为真时才添加用于批处理的SQL模板（带参数占位符？的SQL语句）和参数定义
-
-ppdai-das-client-2.1.0以上版本
-
+`public SqlBuilder appendBatchTemplateWhen(boolean required, String template, ParameterDefinition...parameterDefinitions)`
+示例
+```java
 SqlBuilder builder = new SqlBuilder();
-
 builder.appendBatchTemplateWhen(true, "ABC ?", ParameterDefinition.integerVar("aaa"));
-
 assertEquals("ABC ?", builder.build(ctx));
-
-public SqlBuilder appendWith(Text separator, Object...segs)	添加多个SQL片段，并用给定的separator分隔	
+```
+### appendWith
+添加多个SQL片段，并用给定的separator分隔	
+`public SqlBuilder appendWith(Text separator, Object...segs)`
+示例
+```java
 builder.appendWith(text("|"), "ABC", "DEF", "XYZ");
 assertEquals("ABC | DEF | XYZ", builder.build());
-
-public SqlBuilder appendWithWhen(boolean required, Text separator, Object...segs)	在reqired为真时，添加多个SQL片段，并用给定的separator分隔	
+```
+### appendWithWhen
+在reqired为真时，添加多个SQL片段，并用给定的separator分隔	
+`public SqlBuilder appendWithWhen(boolean required, Text separator, Object...segs)`
+示例
+```java
 builder.appendWithWhen(true, text("|"), "ABC", "DEF", "XYZ");
 assertEquals("ABC | DEF | XYZ", builder.build());
- 
-builder.appendWithWhen(false, text("|"), "ABC", "DEF", "XYZ");
-assertEquals("", builder.build());
 
-public SqlBuilder appendPlaceHolder(int count)	添加指定个数的参数占位符‘？’，并用‘，’隔开	
+builder.appendWithWhen(false, text("|"), "ABC", "DEF", "XYZ");
+assertEquals("", builder.build());```
+### appendPlaceHolder
+添加指定个数的参数占位符‘？’，并用‘，’隔开	
+`public SqlBuilder appendPlaceHolder(int count)`
+示例
+```java
 builder.appendPlaceHolder(5);
 assertEquals("?, ?, ?, ?, ?", builder.build());
-
-public SqlBuilder appendPlaceHolderWhen(boolean required, int count) {	在reqired为真时，添加指定个数的参数占位符‘？’，并用‘，’隔开	
+```
+### appendPlaceHolderWhen
+在reqired为真时，添加指定个数的参数占位符‘？’，并用‘，’隔开	
+`public SqlBuilder appendPlaceHolderWhen(boolean required, int count)`
+示例
+```java
 builder.appendPlaceHolderWhen(true, 5);
 assertEquals("?, ?, ?, ?, ?", builder.build());
  
 builder.appendPlaceHolderWhen(false, 5);
 assertEquals("", builder.build());
+```
 
-常用SQL元素添加方法
+## 常用SQL元素添加方法
 用于添加常用的SQL片段
-
 增删改查相关
-
-方法名	说明	示例	结果
-public SqlBuilder from(Object...tables)	添加FROM 表名集合	
+### from
+添加FROM 表名集合
+`public SqlBuilder from(Object...tables)`
+示例
+```java
 new SqlBuilder().from("ABC").build();
 new SqlBuilder().from(PERSON).build();
-
 new SqlBuilder().from(PERSON.as("p")).build();
 
+结果
+
 FROM ABC
-
 FROM person
-
 FROM person p
+```
+### values
+添加VALUES（‘，’号分隔的片段集合）
+`public SqlBuilder values(Object...segs)`
+示例
+```java
+new SqlBuilder().values(p.CityID.of(100), p.CountryID.of(200)).build();
 
-public SqlBuilder values(Object...segs)	添加VALUES（‘，’号分隔的片段集合）	new SqlBuilder().values(p.CityID.of(100), p.CountryID.of(200)).build();	VALUES (?, ?)
+结果
+
+VALUES (?, ?)
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+
+```
+### 
+
+``
+示例
+```java
+
+结果
+
+```
+
+
+
+
 public SqlBuilder set(Object...segs)	添加SET（‘，’号分隔的片段集合）	new SqlBuilder().set(p.Name.eq("Tom"), p.CountryID.eq(100)  ).build();	SET person.Name = ?, person.CountryID = ?
 public SqlBuilder where(Object...conditions)	添加WHERE和多个条件片段	new SqlBuilder().select(p.PeopleID).from(p, PERSON).where(p.CityID.equal(PERSON.CityID), AND, p.PeopleID.greaterThan(PERSON.CountryID)).build();	SELECT p.PeopleID FROM person p, person WHERE p.CityID = person.CityID AND p.PeopleID > person.CountryID
 public SqlBuilder groupBy(Object...columns)	添加GROUP BY 列名集合	new SqlBuilder().groupBy(p.CountryID, p.DataChange_LastTime).build();	GROUP BY p.CountryID, p.DataChange_LastTime

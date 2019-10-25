@@ -2,7 +2,7 @@
 
 #### 以下内容将详细说明每个页面按钮和对应的接口实现
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-2.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-2.png)
 
 ## 一、在物理库管理页,实现增、删、改接口
 
@@ -21,19 +21,19 @@ getDataBase | 获取物理库信息 | 参数为物理库名称，具有唯一性
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、需要实现"ConfigProvider"的"updateDataBase"接口方法，点击'同步按钮'会调用此方法。如图所示
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-2.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-2.png)
 
 ## 三、数据校验
 &nbsp;&nbsp;&nbsp;&nbsp; 1、如果需要查看配置中心和DAS数据是否一致，这个时候需要和DAS的数据进行比较，如果比较发现数据有差异，可以点击同步按钮恢复数据中心的物理库信息的配置。
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、首先需要实现"ConfigProvider"的"getDataBase"接口方法，此方法有一个参数（物理库名），返回物理库信息，点击'校验按钮'会调用此方法。如图所示
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-3.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-3.png)
 
  
 ## 四、查看表结构
 &nbsp;&nbsp;&nbsp;&nbsp; 1、管理员如果需要查看表结构，这里可以点击按钮'查看表结构'查看
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-4.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E7%89%A9%E7%90%86%E5%BA%93%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-4.png)
 
 
 &nbsp;&nbsp;&nbsp;&nbsp; `注意` DataBaseVO 属性说明

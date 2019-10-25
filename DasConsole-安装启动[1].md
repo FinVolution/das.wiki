@@ -8,7 +8,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、das-console-manager 依赖das-client， das-console-manager-default 是 das-console-manager 的缺省实现
 
-&nbsp;&nbsp;&nbsp;&nbsp; 5、das-console-managerr-default 依赖 das-console-manager 这个jar包
+&nbsp;&nbsp;&nbsp;&nbsp; 3、das-console-managerr-default 依赖 das-console-manager 这个jar包
 
 ## 二、安装项目
 

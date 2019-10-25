@@ -18,7 +18,7 @@ DAS的宗旨是最小化开发人员负担，最大化开发人员效率。使�
     * [3.4 逻辑库映射对接配置中心](https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%5B3.4%5D)
   * [4 接入统一登录](https://github.com/ppdaicorp/das/wiki/DasConsole-%E6%8E%A5%E5%85%A5%E7%BB%9F%E4%B8%80%E7%99%BB%E5%BD%95%5B4%5D)
 * 操作手册
-  * [1 创建项目](https://github.com/ppdaicorp/das/wiki/DasConsole-%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE%5B1%5D)
+  * [1 创建项目](https://github.com/ppdaicorp/das/wiki/DasConsole-%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE)
   * [2 生成代码](https://github.com/ppdaicorp/das/wiki/DasConsole-%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81%5B2%5D)
   * [3 代码转换](https://github.com/ppdaicorp/das/wiki/DasConsole-%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2%5B3%5D)
   * [4 其他功能](https://github.com/ppdaicorp/das/wiki/DasConsole-%E5%85%B6%E4%BB%96%E5%8A%9F%E8%83%BD%5B4%5D)

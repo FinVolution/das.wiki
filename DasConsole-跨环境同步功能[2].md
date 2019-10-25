@@ -8,7 +8,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; 1、url地址不为空时，das-console左侧栏会有'数据同步'按钮，如果为空则不显示如图所示
 
-![同步功能](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E5%90%8C%E6%AD%A5%E5%8A%9F%E8%83%BD-2.png)
+![同步功能](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E5%90%8C%E6%AD%A5%E5%8A%9F%E8%83%BD-2.png)
 
 ## 三、同步项目的一般操作顺序
 &nbsp;&nbsp;&nbsp;&nbsp; 1、先同步组信息，如果组已经存在则无需同步

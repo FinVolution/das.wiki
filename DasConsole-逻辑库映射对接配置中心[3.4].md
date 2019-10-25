@@ -2,7 +2,7 @@
 
 #### 以下内容将详细说明每个页面按钮和对应的接口实现
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-1.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-1.png)
 
 ## 1、在逻辑库映射管理页,实现增、删、改接口
 
@@ -19,13 +19,13 @@ getDatabaseSetEntry | 获取逻辑库映射信息 | 参数为逻辑库映射名�
 
 &nbsp;&nbsp;&nbsp;&nbsp; 1、如果配置中心与DAS数据不统一，这时可以使用同步按钮同步逻辑库映射数据到配置中心，如图所示
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-2.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-2.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、好了，这个时候点击同步按钮，就可以再次把逻辑库映射信息同步到配置中心了
 
 ## 3、数据校验
 &nbsp;&nbsp;&nbsp;&nbsp; 1、查看配置中心和DAS数据是否一致，这个时候需要和DAS的数据进行比较，如果比较发现数据有差异，可以点击同步按钮恢复数据中心的逻辑库映射信息的配置。如图所示
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-3.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%88%B0%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83-3.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、首先需要实现"ConfigProvider"的"getDatabaseSetEntry"接口方法，此方法有一个参数（逻辑库映射名，具有唯一性）返回逻辑库映射信息，点击'校验按钮'会调用此方法。如图所示
 

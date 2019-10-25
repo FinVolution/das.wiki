@@ -25,15 +25,12 @@
 </dependency>
 ```
 :bulb: das-client已包含jdbc驱动，你无需手动加入。
-然后将步骤3生成的实体类的java代码拷贝入你的java工程。
-
-在配置完毕之后，在das-console中生成在实体类的java代码。
-
-:link: 详细步骤参见：[DAS console说明](DasConsole-%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81%5B2%5D)。
 
 将步骤2生成的`das.xml`和`datasource.xml`文件拷贝到工程的`resources`目录。
+
+然后将步骤3生成的实体类的java代码拷贝入你的java工程。
 
 ### 5. 开始编写代码
 我们现在可以利用DAS提供的API开始编写代码。
 
-:link: API使用请参见：[DAS Client使用说明](DasClient-使用手册)
+:link: API使用请参见：[DAS Client使用说明](DasClient-使用手册)。

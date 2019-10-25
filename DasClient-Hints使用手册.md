@@ -26,14 +26,23 @@
 |`inTableShard(Integer tableShardId)`|指定操作所在的表分片（整形）|`dao.insert(p, hints().inTableShard(2))`|
 |`tableShardValue(Object tableShardValue)`|指定用于计算操作所在表分片的值|`dao.insert(p, hints().tableShardValue("2"))`|
  
+# 分库分表相关
+
+| 方法 | 说明 | 示例 |
+| -------- | -------- |-------- |
+|`freshness(int seconds)`|指定读操作中从库要达到的新鲜度，如果从库新鲜度小于此值，则读从库，反正读主库|`new Hints().freshness(5)`|
+|`masterOnly()`|指定读操作必须走主库|`new Hints().masterOnly()`|
+|`slaveOnly()`|指定读操作必须走从库，如果没哟符合条件的从库，则报错（没什么用处的hints）|`new Hints().slaveOnly(5)`|
+|`inDatabase(String databaseName)`|指定操作必须在指定的物理库上执行，参数是物理库的唯一ID|`new Hints().inDatabase("connectionString")`|
+
 # Statement参数相关
 以下方法可用于JDBC调用级别的参数调整。
 
 | 方法 | 说明 | 示例 |
 | -------- | -------- |-------- |
-| `fetchSize(int fetchSize)` | 设置Statement的setFetchSize| `Hints hints = new Hints().fetchSize(1000)`|
-| `maxRows(int maxRows)` | 设置Statement的setMaxRows| `Hints hints = new Hints().maxRows(1000)`|
-|`timeout(int seconds)` |设置Statement的setQueryTimeout， 单位为秒，既设置操作几秒超时|`Hints hints = new Hints().timeout(10)`|
+| `fetchSize(int fetchSize)` | 设置Statement的setFetchSize| `new Hints().fetchSize(1000)`|
+| `maxRows(int maxRows)` | 设置Statement的setMaxRows| `new Hints().maxRows(1000)`|
+|`timeout(int seconds)` |设置Statement的setQueryTimeout， 单位为秒，既设置操作几秒超时|`new Hints().timeout(10)`|
  
 #  监控相关
 利用`diagnose()`方法指定操作要记录详细步骤信息，可以看到Das生成的SQL语句。示例：

@@ -30,6 +30,5 @@
 
 ![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2-2.png)
 
-具体的转换功能特性，请参考：http://confluence.ppdai.com/pages/viewpage.action?pageId=24546835
 
  

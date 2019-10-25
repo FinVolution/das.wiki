@@ -23,15 +23,15 @@
 # 三、配置初始化
 
 &nbsp;&nbsp;&nbsp;&nbsp; 1、在浏览器打开 http://127.0.0.1:8080, das-console会检测jar包目录下是否存在dal.xml 和 datasource.xml 这两个配置文件，第一次启动没有这两个配置文件，所以会先跳转到如下页面进行配置信息的初始化，如果需要重新数据初始化，可以删除dal.xml 和 datasource.xml这两个配置文件，然后再重新刷新页面。
-![安装1](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E5%AE%89%E8%A3%85-1.png)
+![安装1](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E5%AE%89%E8%A3%85-1.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、填写项目使用的MySQl数据库信息，点击下一步，选择物理库，`注意`:初始化配置会在所选数据库先删除再新建das所需的表
-![安装2](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E5%AE%89%E8%A3%85-1.png)
+![安装2](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E5%AE%89%E8%A3%85-1.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; 3、设置超级管理员密码，`注意`:超级管理员的用户名是 `admin`
-![安装3](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E5%AE%89%E8%A3%85-1.png)
+![安装3](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E5%AE%89%E8%A3%85-1.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; 4、配置信息设置好之后，返回到登录页，使用超级管理员用户名`admin` 和之前设置的密码登录
-![安装3](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E5%AE%89%E8%A3%85-1.png)
+![安装3](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E5%AE%89%E8%A3%85-1.png)
 
 

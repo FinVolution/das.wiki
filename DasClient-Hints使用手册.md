@@ -29,7 +29,7 @@
 | 方法 | 说明 | 示例 |
 | -------- | -------- |-------- |
 | `fetchSize(int fetchSize)` | 设置Statement的setFetchSize| `Hints hints = new Hints().fetchSize(1000)`|
-| `maxRows(int maxRows) | 设置Statement的setMaxRows| `Hints hints = new Hints().maxRows(1000)`|
+| `maxRows(int maxRows)` | 设置Statement的setMaxRows| `Hints hints = new Hints().maxRows(1000)`|
 |`timeout(int seconds)` |设置Statement的setQueryTimeout， 单位为秒，既设置操作几秒超时|`Hints hints = new Hints().timeout(10)`|
  
 #  监控相关

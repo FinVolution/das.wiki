@@ -3,7 +3,7 @@
 
 `Hints`的设置相关API大部分是流式API，方便用户流畅操作
 
-# 数据库操作相关
+# 插入操作主键处理相关
 
 | 方法 | 说明 | 示例 |
 | -------- | -------- |-------- |
@@ -23,7 +23,13 @@
 |`inTableShard(Integer tableShardId)`|指定操作所在的表分片（整形）|`dao.insert(p, hints().inTableShard(2))`|
 |`tableShardValue(Object tableShardValue)`|指定用于计算操作所在表分片的值|`dao.insert(p, hints().tableShardValue("2"))`|
  
- 
+# Statement参数相关
+以下方法可用于JDBC调用级别的参数调整。
+| 方法 | 说明 | 示例 |
+| -------- | -------- |-------- |
+| `fetchSize(int fetchSize)` | 设置Statement的setFetchSize| `Hints hints = new Hints().fetchSize(1000)`|
+| `maxRows(int maxRows) | 设置Statement的setMaxRows| `Hints hints = new Hints().maxRows(1000)`|
+|`timeout(int seconds)` |设置Statement的setQueryTimeout， 单位为秒，既设置操作几秒超时|`Hints hints = new Hints().timeout(10)`|
  
 #  监控相关
 利用`diagnose()`方法指定操作要记录详细步骤信息，可以看到Das生成的SQL语句。示例：

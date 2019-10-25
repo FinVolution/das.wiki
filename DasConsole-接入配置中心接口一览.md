@@ -2,7 +2,7 @@
 
 ## 一、项目管理
 
-&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步项目信息对应到数据中心，可以实现ConfigProvider四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%5B3.1%5D" target="_blank">项目管理对接配置中心</a>)
+&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步项目信息对应到数据中心，可以实现ConfigProvider四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83" target="_blank">项目管理对接配置中心</a>)
 
 方法名 | 作用 | 说明 
 |:- |:- |:- 
@@ -13,7 +13,7 @@ getProject | 获取项目信息 |  参数为项目appid，具有唯一性
 
 ## 二、物理库管理
 
-&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步，物理库信息到数据中心 ，可以实现"ConfigProvider"的四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E7%89%A9%E7%90%86%E5%BA%93%E7%AE%A1%E7%90%86%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%5B3.2%5D" target="_blank">物理库管理对接配置中心</a>)
+&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步，物理库信息到数据中心 ，可以实现"ConfigProvider"的四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E7%89%A9%E7%90%86%E5%BA%93%E7%AE%A1%E7%90%86%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83" target="_blank">物理库管理对接配置中心</a>)
 
 方法名 | 作用 | 说明 
 |:- |:- |:- 
@@ -24,7 +24,7 @@ getDataBase | 获取物理库信息 | 参数为物理库名称，具有唯一性
 
 ## 三、逻辑库管理
 
-&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步逻辑库信息到数据中心，可以实现"ConfigProvider"的四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%80%BB%E8%BE%91%E5%BA%93%E7%AE%A1%E7%90%86%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%5B3.3%5D" target="_blank">逻辑库管理对接配置中心</a>)
+&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步逻辑库信息到数据中心，可以实现"ConfigProvider"的四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%80%BB%E8%BE%91%E5%BA%93%E7%AE%A1%E7%90%86%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83" target="_blank">逻辑库管理对接配置中心</a>)
 
 方法名 | 作用 | 说明 
 |:- |:- |:- 
@@ -35,7 +35,7 @@ getDatabaseSet | 获取逻辑库信息 | 参数为逻辑库名，具有唯一性
 
 ## 四、逻辑库映射管理
 
-&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步逻辑库映射信息到数据中心，可以实现"ConfigProvider"的四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%5B3.4%5D" target="_blank">逻辑库映射对接配置中心</a>)
+&nbsp;&nbsp;&nbsp;&nbsp; 1、在增、删、改、同步逻辑库映射信息到数据中心，可以实现"ConfigProvider"的四个接口方法。具体使用请查看(<a href="https://github.com/ppdaicorp/das/wiki/DasConsole-%E9%80%BB%E8%BE%91%E5%BA%93%E6%98%A0%E5%B0%84%E5%AF%B9%E6%8E%A5%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83" target="_blank">逻辑库映射对接配置中心</a>)
 
 方法名 | 作用 | 说明 
 |:- |:- |:- 

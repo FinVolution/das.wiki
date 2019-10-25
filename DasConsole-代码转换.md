@@ -22,13 +22,13 @@
 
 然后用户将要转换的mapper的XML内容复制到左边的文本框，点击中间的">>"按钮之后，右边的文本框会显示生成的java代码。用户可以将java代码复制到自己的项目内继续开发调试。
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2-1.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2-1.png)
 
 ## 四、复制代码
 
 &nbsp;&nbsp;&nbsp;&nbsp; 点击右上角的复制代码按钮可以复制代码
 
-![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C/img/%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2-2.png)
+![image](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2-2.png)
 
 具体的转换功能特性，请参考：http://confluence.ppdai.com/pages/viewpage.action?pageId=24546835
 

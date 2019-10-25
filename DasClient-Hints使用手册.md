@@ -25,6 +25,7 @@
  
 # Statement参数相关
 以下方法可用于JDBC调用级别的参数调整。
+
 | 方法 | 说明 | 示例 |
 | -------- | -------- |-------- |
 | `fetchSize(int fetchSize)` | 设置Statement的setFetchSize| `Hints hints = new Hints().fetchSize(1000)`|

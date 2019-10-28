@@ -37,7 +37,7 @@
 ## 设计
 总体设计如下：
 
-DAL > 分库分表策略设计 > image2019-10-15 10:16:51.png
+![strategy design](https://github.com/ppdaicorp/das/blob/master/das-client/doc/img/strategy_design.png)
 
 ### ShardingStrategy
 定义顶层分库分表逻辑，将SQL的表达式，参数和其他必要信息作为参数计算分片范围。该接口设计不假设分片字段是否是一个还是多个，该接口应该可以保证在最宽泛的范围和最抽象的级别适配所有分库分表的情况
@@ -150,7 +150,7 @@ DAS在生成表达式的时候，如果遇到操作符前面包含NOT运算，�
 ### 总体设计方案
 利用抽象类来实现基于表达式的分片范围获取的从一般到特殊的过程
 
-DAL > 分库分表策略设计 > image2019-10-15 10:18:9.png
+![shard locator design](https://github.com/ppdaicorp/das/blob/master/das-client/doc/img/shardlocator_design.png)
 
 #### AbstractConditionShardLocator
 该类提供locateShards方法，根据传入CTX中的操作符调用下列抽象方法：

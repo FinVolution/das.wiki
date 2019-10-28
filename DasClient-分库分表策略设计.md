@@ -4,8 +4,6 @@
 
 需要为这种范围表达式提供分库分表的计算支持
 
-注意：从das-client 2.2.2开始支持
-
 ## 适用范围
 策略支持所有基于entity的操作，基于SqlBuilder和SegementConstants单个表达式元素构造的Sql语句。
 

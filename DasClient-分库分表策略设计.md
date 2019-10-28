@@ -137,6 +137,7 @@ DAS在生成表达式的时候，如果遇到操作符前面包含NOT运算，�
 
 #### 单一表达式NOT消除规则：
 | 原操作符 | 反向操作符 |
+| ------ | ------- |
 | EQUAL | NOT_EQUAL |
 | GREATER_THAN | LESS_THAN_OR_EQUAL |
 | GREATER_THAN_OR_EQUAL | LESS_THAN |
@@ -144,136 +145,87 @@ DAS在生成表达式的时候，如果遇到操作符前面包含NOT运算，�
 | BEWTEEN | NOT_BETWEEN |
 | LIKE | NOT_LIKE |
 
-#### 括号内组合表达式的NOT消除规则
+#### 组合表达式的NOT消除规则
 * NOT (A AND B)–> NOT A OR NOT B
 * NOT (A OR B)–> NOT A AND NOT B
 
-嵌套规则
 上述规则可用直接用于表达式嵌套的情况。
 
-设计方案
+### 总体设计方案
 利用抽象类来实现基于表达式的分片范围获取的从一般到特殊的过程
 
 DAL > 分库分表策略设计 > image2019-10-15 10:18:9.png
 
-AbstractConditionShardLocator
+#### AbstractConditionShardLocator
 该类提供locateShards方法，根据传入CTX中的操作符调用下列抽象方法：
 
 其中CTX是ConditionContext或其子类
 
-表达式	方法
-=	public abstract Set<String> locateForEqual(CTX context);
-<>	public abstract Set<String> locateForNotEqual(CTX context);
->	public abstract Set<String> locateForGreaterThan(CTX context);
->=	public abstract Set<String> locateForGreaterThanOrEqual(CTX context);
-<	public abstract Set<String> locateForLessThan(CTX context);
-<=	public abstract Set<String> locateForLessThanOrEqual(CTX context);
-BETWEEN	public abstract Set<String> locateForBetween(CTX context);
-NOT BEWEEN	public abstract Set<String> locateForNotBetween(CTX context);
-IN	public abstract Set<String> locateForIn(CTX context);
-NOT IN	public abstract Set<String> locateForNotIn(CTX context);
-LIEK	public abstract Set<String> locateForLike(CTX context);
-NOT LIKE	public abstract Set<String> locateForNotLike(CTX context);
-IS NULL	public abstract Set<String> locateForIsNull(CTX context);
-IS NOT NULL	public abstract Set<String> locateForIsNotNull(CTX context);
+| 表达式 | 方法 |
+| ----- | ----- |
+| = | public abstract Set<String> locateForEqual(CTX context); |
+| <> | public abstract Set<String> locateForNotEqual(CTX context); |
+| > | public abstract Set<String> locateForGreaterThan(CTX context); |
+| >= | public abstract Set<String> locateForGreaterThanOrEqual(CTX context); |
+| < | public abstract Set<String> locateForLessThan(CTX context); |
+| <= | public abstract Set<String> locateForLessThanOrEqual(CTX context); |
+| BETWEEN | public abstract Set<String> locateForBetween(CTX context); |
+| NOT BEWEEN | public abstract Set<String> locateForNotBetween(CTX context); |
+| IN | public abstract Set<String> locateForIn(CTX context); |
+| NOT IN | public abstract Set<String> locateForNotIn(CTX context); |
+| LIEK | public abstract Set<String> locateForLike(CTX context); |
+| NOT LIKE | public abstract Set<String> locateForNotLike(CTX context); |
+| IS NULL | public abstract Set<String> locateForIsNull(CTX context); |
+| IS NOT NULL | public abstract Set<String> locateForIsNotNull(CTX context); |
+
 该类还提供了下列帮助方法：
 
-方法	说明
-getAllShards(CTX)	获取当前CTX的所有分片值
-createConditionContext(CTX, OperatorEnum, Object)	基于CTX创建指定操作符的表达式上下文
-locateForCombination(CTX, OperatorEnum, Object, OperatorEnum, Object)	取两个表达式所确定分片范围的并集
-locateForIntersection(CTX, OperatorEnum, Object, OperatorEnum, Object)	取两个表达式所确定分片范围的交集
-exclude(CTX, Set<String>)	返回CTX所有分片范围去掉传入的分片范围
-isAlreadyAllShards(Set<String>, Set<String>)	判断两个Set是否相等
-toSet(String)	将单个字符串放入Set
-AbstractCommonShardLocator
+| 方法 | 说明 |
+| ----- | ----- |
+| getAllShards(CTX) | 获取当前CTX的所有分片值 |
+| createConditionContext(CTX, OperatorEnum, Object) | 基于CTX创建指定操作符的表达式上下文 |
+| locateForCombination(CTX, OperatorEnum, Object, OperatorEnum, Object) | 取两个表达式所确定分片范围的并集 |
+| locateForIntersection(CTX, OperatorEnum, Object, OperatorEnum, Object) | 取两个表达式所确定分片范围的交集 |
+| exclude(CTX, Set<String>) | 返回CTX所有分片范围去掉传入的分片范围 |
+| isAlreadyAllShards(Set<String>, Set<String>) | 判断两个Set是否相等 |
+| toSet(String) | 将单个字符串放入Set |
+
+#### AbstractCommonShardLocator
 扩展自AbstractConditionShardLocator，基于最基本的几个条件表达式的数据库分片策略，包括：
 
-API	含义
-locateForEqual	
-确定"="操作涉及的分片范围
-
-locateForGreaterThan	确定">"操作涉及的分片范围
-locateForLessThan	确定"<"操作涉及的分片范围
-locateForBetween	确定BETWEEN操作涉及的分片范围
-
+| API | 含义 |
+| ----- | ----- |
+| locateForEqual | 确定"="操作涉及的分片范围 |
+| locateForGreaterThan | 确定">"操作涉及的分片范围 |
+| locateForLessThan | 确定"<"操作涉及的分片范围 |
+| locateForBetween | 确定BETWEEN操作涉及的分片范围 |
 
 其他表达式求分片方法逻辑如下：
 
-表达式	方法	逻辑
-<>	public abstract Set<String> locateForNotEqual(CTX context);	>和<的并集
->=	public abstract Set<String> locateForGreaterThanOrEqual(CTX context);	>和=的并集
-<=	public abstract Set<String> locateForLessThanOrEqual(CTX context);	=和<的并集
-NOT BEWEEN	public abstract Set<String> locateForNotBetween(CTX context);	<下界和>上界的并集
-IN	public abstract Set<String> locateForIn(CTX context);	每个元素=的并集
-NOT IN	public abstract Set<String> locateForNotIn(CTX context);	每个元素<>的并集
-LIEK	public abstract Set<String> locateForLike(CTX context);	所有分片
-NOT LIKE	public abstract Set<String> locateForNotLike(CTX context);	所有分片
-IS NULL	public abstract Set<String> locateForIsNull(CTX context);	所有分片
-IS NOT NULL	public abstract Set<String> locateForIsNotNull(CTX context);	所有分片
-ModShardLocator
+| 表达式 | 方法 | 逻辑 |
+| ----- | ----- | ----- |
+| <> | public abstract Set<String> locateForNotEqual(CTX context); | >和<的并集 |
+| >= | public abstract Set<String> locateForGreaterThanOrEqual(CTX context); | >和=的并集 |
+| <= | public abstract Set<String> locateForLessThanOrEqual(CTX context); | =和<的并集 |
+| NOT BEWEEN | public abstract Set<String> locateForNotBetween(CTX context); | <下界和>上界的并集 |
+| IN | public abstract Set<String> locateForIn(CTX context); | 每个元素=的并集 |
+| NOT IN | public abstract Set<String> locateForNotIn(CTX context); | 每个元素<>的并集 |
+| LIEK | public abstract Set<String> locateForLike(CTX context); | 所有分片 |
+| NOT LIKE | public abstract Set<String> locateForNotLike(CTX context); | 所有分片 |
+| IS NULL | public abstract Set<String> locateForIsNull(CTX context); | 所有分片 |
+| IS NOT NULL | public abstract Set<String> locateForIsNotNull(CTX context); | 所有分片 |
+
+#### ModShardLocator
 基于取模算法的locator，实现了父类的：
 
-locateForEqual(ConditionContext)
-locateForGreaterThan(CTX)
-locateForLessThan(CTX)
-locateForBetween(ConditionContext)
+* locateForEqual(ConditionContext)
+* locateForGreaterThan(CTX)
+* locateForLessThan(CTX)
+* locateForBetween(ConditionContext)
 
-用户自定义策略建议
-分片字段为一个的情况
+# 用户自定义策略建议
+## 分片字段为一个的情况
 这是最常见的场景，推荐自定义策略继承AbstractConditionStrategy，将对每个条件的判断delegate给AbstractConditionShardLocator的实现
 
-分片字段为多个或者依赖其他条件的情况
+## 分片字段为多个或者依赖其他条件的情况
 需用户自己实现ShardingStrategy接口里面的逻辑
-
-新老策略关系图
-由于DAS的核心是从携程DAL迁移过来，有些命名规范和类不适合保留在最终的开源版本中，因此需要考虑在兼容的情况下，将老类和接口与实现剥离出去。
-
-做法是将需要替换的类放入ppdai-das-client中，使DalShardingStrategy继承自ShardingStrategy。所有老的策略都继续支持。
-
-此图的目的是表明哪些类继承自DalShardingStrategy，以方便理解
-
-DAL > 分库分表策略设计 > image2019-10-15 10:5:40.png
-
-调试
-需要将原始的表达式和化简后的表达式输出到diagnose中方便用户调试
-
-参考
-目前有客户在用的sharding-jdbc，它也是提供接口，但是需要用户完全编码实现。参见SingleKeyShardingAlgorithm：
-
-public interface SingleKeyShardingAlgorithm<T extends Comparable<?>> extends ShardingAlgorithm {
-    
-    /**
-     * 根据分片值和SQL的=运算符计算分片结果名称集合.
-     * 
-     * @param availableTargetNames 所有的可用目标名称集合, 一般是数据源或表名称
-     * @param shardingValue 分片值
-     * @return 分片后指向的目标名称, 一般是数据源或表名称
-     */
-    String doEqualSharding(Collection<String> availableTargetNames, ShardingValue<T> shardingValue);
-    
-    /**
-     * 根据分片值和SQL的IN运算符计算分片结果名称集合.
-     * 
-     * @param availableTargetNames 所有的可用目标名称集合, 一般是数据源或表名称
-     * @param shardingValue 分片值
-     * @return 分片后指向的目标名称集合, 一般是数据源或表名称
-     */
-    Collection<String> doInSharding(Collection<String> availableTargetNames, ShardingValue<T> shardingValue);
-    
-    /**
-     * 根据分片值和SQL的BETWEEN运算符计算分片结果名称集合.
-     * 
-     * @param availableTargetNames 所有的可用目标名称集合, 一般是数据源或表名称
-     * @param shardingValue 分片值
-     * @return 分片后指向的目标名称集合, 一般是数据源或表名称
-     */
-    Collection<String> doBetweenSharding(Collection<String> availableTargetNames, ShardingValue<T> shardingValue);
-另外还有MultiKeyShardingAlgorithm
-
-文档参加：
-
-http://shardingsphere.io/document/current/cn/overview/
-
-
-

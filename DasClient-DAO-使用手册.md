@@ -41,3 +41,39 @@ dao提供的查询方法会加上排除已删除记录的条件，返回结果�
 
 ### 方法简介
 `LogicDeletionDao`继承自[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)，因此具有`TableDao`所有的方法。每种方法都会做参数校验或结果过滤。
+
+### 构造方法
+```java
+
+public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSupport<T> deletionSupport) throws SQLException
+public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSupport<T> deletionSupport, boolean validateInput, boolean filterOutput) throws SQLException 
+```
+`LogicDeletionDao`有两个构造方法，与`LogicDeletionSupport`配合使用。
+
+第一个构造方法会以`validateInput`和`filterOutput`都为`true`的形式调用第二个构造方法。
+
+第二个构造方法提供了对输入和输出更多的控制，用户可以选择：
+
+1. `validateInput`：是否对输入做校验，在检查到已删除记录时报警。
+2. `filterOutput`：是否自动过滤掉输出中的被删除记录。
+
+`LogicDeletionSupport`的用法在下面的部分有说明。
+
+### 帮助方法
+由于逻辑删除的特殊性，为了方便用户操作，提供了如下方法：
+| 方法| 说明|
+| --- | --- |
+|protected final boolean **isDeleted**(T entity) |判断实体是否标记为删除状态|
+|protected final List<T> **filterDeleted**(List<T> entities)|从原始列表里面删除所有标记为删除状态的记录并返回所有删除的记录|
+|protected final boolean **containsDeleted**(List<T> entities)|判断列表内是否包含标记为删除的记录|
+|protected final Object[] **getActiveCondition**(TableDefinition tableDef)|根据表定义获取活跃记录的表达式，用于查询或更新的条件|
+|protected final void **validateInput**(T entity) throws SQLException|	校验记录的有效性，如果当前记录为已删除状态，则报错|
+|protected final void **validateInput**(List<T> entities) throws SQLException|校验记录列表的有效性，如果包含标记为删除状态的记录，则报错|
+|protected final T **processOutput**(T result)  throws SQLException|处理输出，如果记录标记为已删除状态则返回null|
+|protected final List<T> **processOutput**(List<T> results)  throws SQLException |处理输出，如果记录列表包含标记为已删除状态的记录，则过滤这些记录，返回未标记删除状态的记录|
+|protected final void **setActiveFlag**(T entity)|将记录设置为非删除状态|
+|protected final void **setActiveFlag**(List<T> entities)|将记录列表设置为非删除状态|
+|protected final void **setDeletionFlag**(T entity)|将记录设置为删除状态 |
+|protected final void **setDeletionFlag**(List<T> entities)|将记录列表设置为删除状态|
+|protected final void **clearDeletionFlag**(T entity)|清空记录的删除状态|
+|protected final void **clearDeletionFlag**(List<T> entities)|清空记录列表的删除状态|

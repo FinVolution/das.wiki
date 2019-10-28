@@ -40,4 +40,4 @@
 dao提供的查询方法会加上排除已删除记录的条件，返回结果中如果包含已删除数据，则直接过滤掉。
 
 ### 方法简介
-`LogicDeletionDao`继承自[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C/_edit#tabledao%E7%AE%80%E4%BB%8B)，因此具有`TableDao`所有的方法。每种方法都会做参数校验或结果过滤。
+`LogicDeletionDao`继承自[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)，因此具有`TableDao`所有的方法。每种方法都会做参数校验或结果过滤。

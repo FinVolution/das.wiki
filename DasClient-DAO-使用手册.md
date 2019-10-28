@@ -15,4 +15,13 @@
 | --- | --- |
 | `public T queryByPk(T pk, Hints...hints) throws SQLException` | 按照主键进行查询。如果是分库分表的情况，需提供分库分表字段或指定具体的分片值或分片ID |
 | `public List<T> queryBySample(T sample, Hints...hints) throws SQLException` |按照给定样例进行查询，样例中每个非空字段都会转换为相等（=）的匹配模式，并通过AND联合起来 |
-| `` |  |
+| `public List<T> queryBySample(T sample, PageRange range, Hints...hints) throws SQLException` |按照给定样例进行查询，样例中每个非空字段都会转换为相等（=）的匹配模式，并通过AND联合起来。同时指定查询所在的页面和结果集排序方式|
+| `public long countBySample(T sample, Hints...hints) throws SQLException` |按照给定样例进行统计，样例中每个非空字段都会转换为相等（=）的匹配模式，并通过AND联合起来|
+| `public int insert(T entity, Hints...hints) throws SQLException` |插入一个记录|
+| `public int insert(List<T> entities, Hints...hints) throws SQLException` | 插入一列记录，语法是`insert into xxx values(),(),,,` |
+| `public int[] batchInsert(List<T> entities, Hints...hints) throws SQLException` |插入一列记录，利用JDBC本身提供的batch操作功能|
+| `public int deleteByPk(T pk, Hints...hints) throws SQLException` |按主键进行删除。如果是分库分表的情况，需提供分库分表字段或指定具体的分片值或分片ID|
+| `public int deleteBySample(T sample, Hints...hints) throws SQLException` |按照给定样例进行删除，样例中每个非空字段都会转换为相等（=）的匹配模式，并通过AND联合起来|
+| `public int[] batchDelete(List<T> entities, Hints...hints) throws SQLException` |删除一列记录，利用JDBC本身提供的batch操作功能|
+| `public int update(T entity, Hints...hints) throws SQLException` |更新一条记录|
+| `public int[] batchUpdate(List<T> entities, Hints...hints) throws SQLException` |更新一列记录，利用JDBC本身提供的batch操作功能|

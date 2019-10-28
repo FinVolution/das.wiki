@@ -60,97 +60,93 @@ DAL > 分库分表策略设计 > image2019-10-15 10:16:51.png
 ### AbstractShardingStrategy
 提供ShardingStrategy大部分事务性方法的缺省实现，方便扩展：
 
-initialize()。通过传入的配置，初始化分表的表名范围，分表时使用的表名与分片值之间的分隔符
-
-isShardByDb()
-isShardByTable()
-isShardingEnable(String)
-getAllTableShards()
-getTableName(String, String)
+* initialize()。通过传入的配置，初始化分表的表名范围，分表时使用的表名与分片值之间的分隔符
+* isShardByDb()
+* isShardByTable()
+* isShardingEnable(String)
+* getAllTableShards()
+* getTableName(String, String)
 
 定义了如下protected方法让子类设置通用属性来支持上述方法：
 
-setShardedTables(Set<String>)
-setSeparator(String)
-setShardByDb(boolean)
-setShardByTable(boolean)
-setAllTableShards(Set<String>)
+* setShardedTables(Set<String>)
+* setSeparator(String)
+* setShardByDb(boolean)
+* setShardByTable(boolean)
+* setAllTableShards(Set<String>)
 
 子类需要实现：
 
-locateDbShards(ShardingContext)
-locateTableShards(TableShardingContext)
+* locateDbShards(ShardingContext)
+* locateTableShards(TableShardingContext)
 
-AbstractConditionStrategy
+### AbstractConditionStrategy
 通过聚合单个条件所确定的分片范围来确定总体的分片范围的通用逻辑。
 
-分片范围合并
+#### 分片范围合并规则
 表达式可以通过AND， OR和括号（）进行自由组合。分片合并规则如下：
 
-AND：取每个表达式对应分片的交集
-
-OR：取每个表达式对应分片的并集
-
+* AND：取每个表达式对应分片的交集
+* OR：取每个表达式对应分片的并集
 
 子类需要实现：
 
-locateDbShardsByValue(ShardingContext, Object)
-locateDbShards(ConditionContext)
-locateTableShardsByValue(TableShardingContext, Object)
-locateTableShards(TableConditionContext)
+* locateDbShardsByValue(ShardingContext, Object)
+* locateDbShards(ConditionContext)
+* locateTableShardsByValue(TableShardingContext, Object)
+* locateTableShards(TableConditionContext)
 
-AdvancedModStrategy
+### AdvancedModStrategy
 基于取模算法的分库分表策略。支持所有的表达式类型。如果表达式是可以精确确定分片列值的范围的=, in, between，则取范围中所有分片的合集，否则返回所有分片。
 
-基于表达式的分片策略帮助类
+## 基于表达式的分片策略帮助类
 每种表达式对应的计算分片的方式各不相同，为了抽象并方便用户提供自己的表达式分片方法
 
-表达式范围与一般计算方法
-IN
+### 表达式范围与一般计算方法
+#### IN
 按照每个值，计算分片值，返回范围【目前core已经支持，待开放】
 
-BETWEEN
+#### BETWEEN
 按照上界和下界数值计算出的分片值，在给定的分片值全集里面选取落在上下界分片值之间的所有分片值。【包括上下界的值？】
 
->, >=,<, <=,<>
+#### >, >=,<, <=,<>
 按照参数计算出的分片值，在给定的分片值全集里面按照操作符选取符合要求的所有分片值。
 
-like，not like，is null，is not null
+#### like，not like，is null，is not null
 目前看来用例基本没有，暂时不考虑。需要的话再扩展
 
-最少支持方法
+### 最少支持方法
 在不考虑like，not like，is null, is not null的情况下，仅需=,>,<,between即可支持所有的运算。具体规则如下：
 
- 
+| 操作符 | 实现方式 |
+| ------ | ------- |
+| EQUAL | locateForEqual |
+| NOT_EQUAL | locateForLessThan + locateForGreaterThan |
+| GREATER_THAN | locateForGreaterThan |
+| GREATER_THAN_OR_EQUAL | locateForEqual + locateForGreaterThan |
+| LESS_THAN | locateForLessThan |
+| LESS_THAN_OR_EQUAL | locateForEqual + locateForLessThan |
+| IN | For each value execute locateForEqual and combine |
+| NOT_IN | For each value execute NOT_EQUAL and combine |
+| BEWTEEN | locateForBetween |
+| NOT_BETWEEN | locateForLessThan(lower value) + locateForGreaterThan(upper value) |
 
-操作符	实现方式
-EQUAL
+### NOT操作
 
-locateForEqual
-NOT_EQUAL	locateForLessThan + locateForGreaterThan
-GREATER_THAN	locateForGreaterThan
-GREATER_THAN_OR_EQUAL	locateForEqual + locateForGreaterThan
-LESS_THAN	locateForLessThan
-LESS_THAN_OR_EQUAL	locateForEqual + locateForLessThan
-IN	For each value execute locateForEqual and combine
-NOT_IN	For each value execute NOT_EQUAL and combine
-BEWTEEN	locateForBetween
-NOT_BETWEEN	locateForLessThan(lower value) + locateForGreaterThan(upper value)
-NOT操作
-比较操作符号取反规则：
-原操作符	反向操作符
-EQUAL
+DAS在生成表达式的时候，如果遇到操作符前面包含NOT运算，会将NOT运算通过表达式表换来消除掉。这样做的目的是为了减少用户实际需要处理的情况。
 
-NOT_EQUAL
-GREATER_THAN	LESS_THAN_OR_EQUAL
-GREATER_THAN_OR_EQUAL	LESS_THAN
-IN	NOT_IN
-BEWTEEN	NOT_BETWEEN
-LIKE	NOT_LIKE
-逻辑操作符取反规则
-NOT (A AND B)–> NOT A OR NOT B
+#### 单一表达式NOT消除规则：
+| 原操作符 | 反向操作符 |
+| EQUAL | NOT_EQUAL |
+| GREATER_THAN | LESS_THAN_OR_EQUAL |
+| GREATER_THAN_OR_EQUAL | LESS_THAN |
+| IN | NOT_IN |
+| BEWTEEN | NOT_BETWEEN |
+| LIKE | NOT_LIKE |
 
-NOT (A OR B)–> NOT A AND NOT B
+#### 括号内组合表达式的NOT消除规则
+* NOT (A AND B)–> NOT A OR NOT B
+* NOT (A OR B)–> NOT A AND NOT B
 
 嵌套规则
 上述规则可用直接用于表达式嵌套的情况。

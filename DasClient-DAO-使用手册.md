@@ -86,3 +86,38 @@ public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSu
 
 ## 扩展说明
 用户可以自由的扩展[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)和`LogicDeletionDao`，并在子类中添加相关的方法。
+
+### LogicDeletionSupport
+为了使L`ogicDeletionDao`的适用场景更加通用，DAS定义了`LogicDeletionSupport`来抽象逻辑删除的核心逻辑。其中包含以下接口。
+以下是方法说明：
+
+|方法| 说明|
+| --- | --- |
+|boolean **isDeleted**(T entity)|判断实体是否标记为删除状态|
+|void **setActiveFlag**(T entity)|将记录设置为非删除状态|
+|void **setDeletionFlag**(T entity)|将记录设置为删除状态|
+|void **clearDeletionFlag**(T entity)|清空记录的删除状态|
+|Object[] **getActiveCondition**(TableDefinition tableDef)|根据表定义获取活跃记录的表达式，用于查询或更新的条件|
+|Object[] **getDeletionCondition**(TableDefinition tableDef)|根据表定义获取非活跃记录的表达式，用于查询或更新的条件；注意，该方法目前没有使用|
+|Object[] **setDeletionFlag**(TableDefinition tableDef)|根据表定义获取设置记录活跃字段的表达式，用于更新语句的SET部分|
+
+### DeletionFieldSupport
+DAS缺省提供了`DeletionFieldSupport`作为`LogicDeletionSupport`的实现类。用户可以简单的使用该类来实例化`LogicDeletionDao`。
+
+该类的构造函数如下：
+```java
+public DeletionFieldSupport(Class<T> entityType, ColumnDefinition deletionColumn, Object deleted, Object active)
+```
+参数说明：
+`entityType`：实体类的class
+`deletionColumn`：删除状态对应的字段
+`deleted`：代表删除状态的值
+`active`：代表活跃状态的值
+
+示例：
+假设`person`表的`provinceID`是逻辑删除的标志位，0代表删除状态，1代表活跃。创建逻辑删除DAO的方法如下：
+```java
+DeletionFieldSupport<Person> support = new DeletionFieldSupport<>(Person.class, Person.PERSON.ProvinceID, DELETED, ACTIVE);
+logicDelDao = new LogicDeletionDao<>(getDbName(dbCategory), Person.class, support);
+```
+

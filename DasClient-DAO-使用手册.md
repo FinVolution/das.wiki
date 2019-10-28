@@ -61,13 +61,14 @@ public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSu
 
 ### 帮助方法
 由于逻辑删除的特殊性，为了方便用户操作，提供了如下方法：
+
 | 方法| 说明|
 | --- | --- |
-|protected final boolean **isDeleted**(T entity) |判断实体是否标记为删除状态|
-|protected final List<T> **filterDeleted**(List<T> entities)|从原始列表里面删除所有标记为删除状态的记录并返回所有删除的记录|
-|protected final boolean **containsDeleted**(List<T> entities)|判断列表内是否包含标记为删除的记录|
-|protected final Object[] **getActiveCondition**(TableDefinition tableDef)|根据表定义获取活跃记录的表达式，用于查询或更新的条件|
-|protected final void **validateInput**(T entity) throws SQLException|	校验记录的有效性，如果当前记录为已删除状态，则报错|
+| protected final boolean **isDeleted**(T entity) |判断实体是否标记为删除状态|
+| protected final List<T> **filterDeleted**(List<T> entities)|从原始列表里面删除所有标记为删除状态的记录并返回所有删除的记录|
+| protected final boolean **containsDeleted**(List<T> entities)|判断列表内是否包含标记为删除的记录|
+| protected final Object[] **getActiveCondition**(TableDefinition tableDef)|根据表定义获取活跃记录的表达式，用于查询或更新的条件|
+|protected final void **validateInput**(T entity) throws SQLException|校验记录的有效性，如果当前记录为已删除状态，则报错|
 |protected final void **validateInput**(List<T> entities) throws SQLException|校验记录列表的有效性，如果包含标记为删除状态的记录，则报错|
 |protected final T **processOutput**(T result)  throws SQLException|处理输出，如果记录标记为已删除状态则返回null|
 |protected final List<T> **processOutput**(List<T> results)  throws SQLException |处理输出，如果记录列表包含标记为已删除状态的记录，则过滤这些记录，返回未标记删除状态的记录|

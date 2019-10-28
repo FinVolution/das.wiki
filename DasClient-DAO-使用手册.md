@@ -1,5 +1,5 @@
 # 简介
-很多时候用户会把基于某个特定表的数据库访问方法放在同一个DAO里面集中维护。目前虽然`DasClient`提供了全面的数据库访问API，但从设计角度考虑，不希望用户继承。为了满足用户的需要，我们提供两种基于表的DAO方便用户继承和扩展：
+很多时候用户会把基于某个特定表的数据库访问方法放在同一个DAO里面集中维护。目前虽然[`DasClient`](DasClient-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)提供了全面的数据库访问API，但从设计角度考虑，不希望用户继承。为了满足用户的需要，我们提供两种基于表的DAO方便用户继承和扩展：
 
 1. [**TableDao**](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)
 支持单表操作的DAO
@@ -85,7 +85,7 @@ public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSu
 如果有特殊要求必须重载某个公开方法，请与DAS开发人员联系。
 
 ## 扩展说明
-用户可以自由的扩展[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)和`LogicDeletionDao`，并在子类中添加相关的方法。
+用户可以自由的扩展[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)和[`LogicDeletionDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#logicdeletiondao%E7%AE%80%E4%BB%8B)，并在子类中添加相关的方法。
 
 ### LogicDeletionSupport
 为了使`LogicDeletionDao`的适用场景更加通用，DAS定义了`LogicDeletionSupport`来抽象逻辑删除的核心逻辑。其中包含以下接口。

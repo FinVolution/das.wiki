@@ -18,6 +18,13 @@ das consle会根据逻辑数据库中指定的表和用户提供的查询语句�
 
 `public final ColumnDefinition PeopleID;`
 
+### 表定义方法简介
+| 方法 | 用途 |
+| ----- | ----- |
+| PersonDefinition as(String alias) | 用指定别名生成新的表定义的实例 |
+| PersonDefinition inShard(String shardId) | 用指定的shard id生成新的表定义的实例，使用该表定义和表定义对应字段生成的SQL会指向shard id规定的分片 |
+| PersonDefinition shardBy(String shardValue) | 用指定的shard value生成新的表定义的实例，使用该表定义和表定义对应字段生成的SQL会指向shard value进过分片策略计算所获取的对应分片|
+
 ### 构造函数
 用于构造表定义的缺省单例
 

@@ -6,8 +6,6 @@
 
 注意：从das-client 2.2.2开始支持
 
-用户目前方案参考
-
 ## 适用范围
 策略支持所有基于entity的操作，基于SqlBuilder和SegementConstants单个表达式元素构造的Sql语句。
 

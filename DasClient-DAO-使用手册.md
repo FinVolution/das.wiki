@@ -8,8 +8,7 @@
 
 这两种DAO中都包含了基于Pojo的数据库方法，方法名和`DasClient`中基于Pojo的方法一致。由于所有方法操作的是同一类型的实体，因此DAO本身参数化为用户定义的实体类型。用户可以根据自己的情况任选。
 
-# TableDao
-方法简介:
+# TableDao简介:
 
 | 方法| 说明|
 | --- | --- |
@@ -25,3 +24,20 @@
 | public int[] **batchDelete**(List<T> entities, Hints...hints) throws SQLException|删除一列记录，利用JDBC本身提供的batch操作功能|
 | public int **update**(T entity, Hints...hints) throws SQLException |更新一条记录|
 | public int[] **batchUpdate**(List<T> entities, Hints...hints) throws SQLException|更新一列记录，利用JDBC本身提供的batch操作功能|
+
+# LogicDeletionDao简介:
+### 一般原则：
+* 逻辑删除含义
+
+逻辑删除是指在发起删除操作的时候，并不实际删除底层记录，而是在记录某些字段上**设置特殊标记**，通过这种标记，标明记录处于删除状态。
+
+* 参数校验
+
+在调用数据库操作的时候，如果记录本身是删除状态的话，是不参与操作的。如果传入的参数包含删除标记，则直接报错。
+
+* 结果过滤
+
+dao提供的查询方法会加上排除已删除记录的条件，返回结果中如果包含已删除数据，则直接过滤掉。
+
+### 方法简介
+`LogicDeletionDao`继承自[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C/_edit#tabledao%E7%AE%80%E4%BB%8B)，因此具有`TableDao`所有的方法。每种方法都会做参数校验或结果过滤。

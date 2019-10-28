@@ -80,7 +80,7 @@ public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSu
 |protected final void **clearDeletionFlag**(List<T> entities)|清空记录列表的删除状态|
 
 注意 :bulb: ：
-由于操作的特殊性，为了避免出现误操作，`LogicDeletionDao`的公开方法都设置为`final`，以防止用户无意中覆盖。
+由于操作的特殊性，为了避免出现误操作，[`LogicDeletionDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#logicdeletiondao%E7%AE%80%E4%BB%8B)的公开方法都设置为`final`，以防止用户无意中覆盖。
 
 如果有特殊要求必须重载某个公开方法，请与DAS开发人员联系。
 
@@ -88,7 +88,7 @@ public LogicDeletionDao(String logicDbName, Class<T> entityType, LogicDeletionSu
 用户可以自由的扩展[`TableDao`](DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C#tabledao%E7%AE%80%E4%BB%8B)和`LogicDeletionDao`，并在子类中添加相关的方法。
 
 ### LogicDeletionSupport
-为了使L`ogicDeletionDao`的适用场景更加通用，DAS定义了`LogicDeletionSupport`来抽象逻辑删除的核心逻辑。其中包含以下接口。
+为了使`LogicDeletionDao`的适用场景更加通用，DAS定义了`LogicDeletionSupport`来抽象逻辑删除的核心逻辑。其中包含以下接口。
 以下是方法说明：
 
 |方法| 说明|
@@ -110,8 +110,11 @@ public DeletionFieldSupport(Class<T> entityType, ColumnDefinition deletionColumn
 ```
 参数说明：
 `entityType`：实体类的class
+
 `deletionColumn`：删除状态对应的字段
+
 `deleted`：代表删除状态的值
+
 `active`：代表活跃状态的值
 
 示例：

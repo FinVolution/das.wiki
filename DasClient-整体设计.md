@@ -63,6 +63,19 @@ das-client对外暴露的接口是DasClient和相关辅助类。对内会将用�
 由于事务需要保证操作执行在同一个数据库连接上，因此针对事务会有特殊处理，das-server会创建一个当前事务的缓存，将从das-client发来的属于同一个事务的操作放在同一个数据库连接上执行。具体做法参见下面事务说明一节。
 
 ## das-server
-在proxy端提供具体服务。在接收到das-client发来的请求后，会调用基于本地的ClientDasDelegate来完成功能。
+在proxy端提供具体服务。在接收到das-client发来的请求后，会调用基于本地的`ClientDasDelegate`来完成功能。
 
-引入proxy的主要目的是借助proxy在架构上的便利，在提供和基于CS结构的DAS相同数据库功能的前提下，提供更多的管理功能。例如限流，权限管理，异构数据库之间的同步
+引入proxy的主要目的是借助proxy在架构上的便利，在提供和基于CS结构的DAS相同数据库功能的前提下，提供更多的管理功能。例如限流，权限管理，异构数据库之间的同步。
+
+### 通讯
+client端与proxy端之间RPC采用基于[Apache Thrift](https://thrift.apache.org/)技术传输信息。
+传输通讯das-client输入参数，返回结果，以及内部的数据结构。例如，[Hints](DasClient-Hints使用手册)和[SQLBuilder](DasClient-SqlBuilder使用手册)等。
+如果proxy存在多个实例，client端会在自动选择一个可用的实例进行交互。如果是事务操作，client端将该事务中所有操作都始终指向同一台proxy实例，直至commit或者rollback。
+
+### 用户API
+对于用户，无论直连模式，还是proxy模式，das client都提供统一的[API使用方式](DasClient-使用手册)。
+
+### proxy管理
+proxy管理界面集成于[das-console](DasConsole-创建项目)，用户可以使用das-console配置和管理proxy。
+
+

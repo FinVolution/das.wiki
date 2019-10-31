@@ -1,4 +1,4 @@
-项目启动会默认加载配置文件 “application-dev.properties”
+##  项目启动会默认加载配置文件 “application-dev.properties”
 
 键值 | 作用 | 说明 
 |:- |:- |:- 

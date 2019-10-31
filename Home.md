@@ -24,3 +24,16 @@ DAS的宗旨是最小化开发人员负担，最大化开发人员效率。使�
   * [2 生成代码](https://github.com/ppdaicorp/das/wiki/DasConsole-%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81)
   * [3 代码转换](https://github.com/ppdaicorp/das/wiki/DasConsole-%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2)
   * [4 其他功能](https://github.com/ppdaicorp/das/wiki/DasConsole-%E5%85%B6%E4%BB%96%E5%8A%9F%E8%83%BD)
+
+# Das Client文档目录
+* 接入手册
+  * [1 集成说明](https://github.com/ppdaicorp/das/wiki/DasClient-%E9%9B%86%E6%88%90%E8%AF%B4%E6%98%8E)
+* 使用手册
+  * [1 DasClient使用手册](https://github.com/ppdaicorp/das/wiki/DasClient-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)
+  * [2 SqlBuilder使用手册](https://github.com/ppdaicorp/das/wiki/DasClient-SqlBuilder%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)
+  * [3 Hints使用手册](https://github.com/ppdaicorp/das/wiki/DasClient-Hints%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)
+  * [4 DAO使用手册](https://github.com/ppdaicorp/das/wiki/DasClient-DAO-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)
+* DAS设计
+  * [1 分库分表策略设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E7%AD%96%E7%95%A5%E8%AE%BE%E8%AE%A1)
+  * [2 Das Client整体设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E6%95%B4%E4%BD%93%E8%AE%BE%E8%AE%A1)
+  * [3 实体类设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E8%A1%A8%E5%AE%9E%E4%BD%93%E5%92%8C%E6%9F%A5%E8%AF%A2%E5%AE%9E%E4%BD%93%E8%AE%BE%E8%AE%A1)

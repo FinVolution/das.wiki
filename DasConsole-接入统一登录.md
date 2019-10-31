@@ -20,9 +20,8 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、admin用户登录之后，在用户管理页添加系统用户，如图所示
 
-![](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E6%8E%A5%E5%85%A5%E7%BB%9F%E4%B8%80%E7%99%BB%E5%BD%95-2.png)
+![img](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E6%8E%A5%E5%85%A5%E7%BB%9F%E4%B8%80%E7%99%BB%E5%BD%95-2.png)
 
 &nbsp;&nbsp;&nbsp;&nbsp; 3、如果当前用户已经登录到公司系统，但没有添加到das系统，会显示如下提示页面
 
-![](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E6%8E%A5%E5%85%A5%E7%BB%9F%E4%B8%80%E7%99%BB%E5%BD%95-1.png)
-
+![img](https://github.com/ppdaicorp/das/blob/master/das-console-manager/doc/img/%E6%8E%A5%E5%85%A5%E7%BB%9F%E4%B8%80%E7%99%BB%E5%BD%95-1.png)

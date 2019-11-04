@@ -24,6 +24,7 @@ DAS的宗旨是最小化开发人员负担，最大化开发人员效率。使�
   * [2 生成代码](https://github.com/ppdaicorp/das/wiki/DasConsole-%E7%94%9F%E6%88%90%E4%BB%A3%E7%A0%81)
   * [3 代码转换](https://github.com/ppdaicorp/das/wiki/DasConsole-%E4%BB%A3%E7%A0%81%E8%BD%AC%E6%8D%A2)
   * [4 其他功能](https://github.com/ppdaicorp/das/wiki/DasConsole-%E5%85%B6%E4%BB%96%E5%8A%9F%E8%83%BD)
+  * [5 权限说明](https://github.com/ppdaicorp/das/wiki/DasConsole-%E6%9D%83%E9%99%90%E8%AF%B4%E6%98%8E)
 
 # Das Client文档目录
 * 接入手册

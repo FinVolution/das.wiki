@@ -14,7 +14,7 @@ Apollo公共name space的名字要求为全局唯一，为了避免冲突，所�
 在用户配置逻辑数据库，物理数据库和创建应用的时候，DAS Console会先写自身的数据库，再向Apollo同步数据。需要创建的apollo application为：
 
 | 实体类型 | Apollo Application Name | 说明 | Name Space前缀 |
-| ----- | ----- | ----- | ----- | ----- |
+| ----- | ----- | ----- | ----- |
 | Dal Team | global-das-teams | 存放全部的Dal Team | das-tm- |
 | MySql物理数据库配置 | global-mysql-datasource | 存储物理数据库的链接属性 | das-my- |
 | SqlServer物理数据库配置 | global-sqlserver-datasource | 存储物理数据库的链接属性 | das-ms- |

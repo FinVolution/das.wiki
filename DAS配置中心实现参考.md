@@ -54,3 +54,31 @@ minEvictableIdleTimeMillis = 30000
 mysqlOption = rewriteBatchedStatements=true;allowMultiQueries=true;useUnicode=true;characterEncoding=UTF-8;
 sqlServeOption = sendTimeAsDateTime=false;sendStringParametersAsUnicode=false;
 ```
+
+## 物理库配置
+物理数据库配置会按照数据库类型区分为MySql与SqlServer，每种类型的数据库会对应一个Apollo应用。
+
+每个具体的物理数据库配置会对应于特定数据库应用下的Name Space，名字是物理数据库的名字，也即连接串名字，connectionName。
+
+### MySql
+Apollo Application：global-mysql-datasource
+
+Name space前缀：das-my-
+
+### SqlServer
+Apollo Application：global-sqlserver-datasource
+
+Name space前缀：das-ms-
+
+### 样例
+例如连接串名字为order的数据库，配置为：
+
+Namespace = das-my-order 
+```
+userName = dev
+password = abc123
+host = 12.12.12.12
+port = 3306
+dbName = order_shard_0
+driverClassName = com.mysql.jdbc.Driver
+```

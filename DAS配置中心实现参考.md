@@ -1,0 +1,13 @@
+# 简介
+本文介绍了拍拍贷内部如何基于Apollo配置中心定制化DAS，为有类似需求的公司提供实施参考。
+
+## 背景
+DAS客户端应用程序启动时，需要获取逻辑数据库和物理数据库的信息来创建数据库连接池。缺省的基于das.xml和datasource.xml的获取方式在一般的场景下虽然足够使用，但存在诸多限制，例如如何区分不同环境的同名配置文件，如何防止数据库连接串泄露，如何动态修改，切换数据源等等。为解决上述问题，DAS客户端提供ClientConfigureLoader来允许用户提供自定义的配置获取方式。
+
+拍拍贷内部的DAS客户端利用拍拍贷现有的Apollo环境提供了拍拍贷自身的ClientConfigureLoader实现。
+Apollo是目前较流行的配置中心，其配置层次结构application，Namespace和properties。其中application下面可以存在多个Namespace（简称NS），每个Namespace以properties的格式存放多个配置项
+
+* 注意 *
+Apollo公共name space的名字要求为全局唯一，为了避免冲突，所有用到namespace的地方，我们都增加das相关的前缀。
+
+在用户配置逻辑数据库，物理数据库和创建应用的时候，DAS Console会先写自身的数据库，再向Apollo同步数据。需要创建的apollo application为：

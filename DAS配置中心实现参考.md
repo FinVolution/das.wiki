@@ -200,3 +200,58 @@ applicationList = 1000002234,1000002235
 serverEnabled = true
 serverGroupId = financial-svr-group
 ```
+
+## 服务器组配置
+Apollo Application：das-server-groups
+
+Name space前缀：das-sg-
+
+每个服务器组创建为该application下的NS
+
+### 服务器组
+每个服务器组创建为das-server-groups application下的NS，组名就是NS的名字。例如das-group-1， das-group-fin
+
+每个服务器组包含以下内容：
+
+1. applicationGroupList。所有指向该服务器组的应用组的Name(name唯一)
+1. serverList。[ip]:[port]。','分隔。方便客户端确定可用server实例
+
+例如：
+
+Namespace = das-sg-financial-svr-group  Collapse source
+```
+applicationGroupList = das-test-app-group, financial-app-group
+serverList= 172.0.0.1:9090,172.0.0.1:9092,172.0.0.1:9093
+```
+
+## 服务器查找表
+在apollo创建一个名叫das-sever-lookup-table的application
+
+Name space前缀：das-sv-
+
+用server的IP创建NS，包含：
+
+1. [port]：当前实例所属的server group id。方便das sever查找自身所在server group
+1. [port]_maxPoolSize
+1. [port]_keepAliveTime
+其他基于port的配置信息，格式如上
+
+**注意**
+
+1. 一个server ip下面可能会存在多个port
+1. 在添加服务器的时候，需要同时写das-server-groups对应IP下的serverList和sever-lookup-table
+
+例如：
+
+Namespace = das-sv-172.0,0.1
+```
+9090 = das-sg-financial-svr-group
+9090_maxPoolSize = 200
+9090_keepAliveTime = 60
+9091 = das-sg-financial-svr-group
+9091_maxPoolSize = 200
+9091_keepAliveTime = 60
+9092 = das-sg-financial-svr-group
+9092_maxPoolSize = 200
+9092_keepAliveTime = 60
+```

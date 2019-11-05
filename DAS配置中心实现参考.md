@@ -169,9 +169,34 @@ SqlSvrSimpleDbTableShard.sql_shard_1.datasource = sql_shard_1
 
 例如：
 
-`Namespace = das-config  Collapse source`
+Namespace = das-config  Collapse source
 ```
 databaseSets = MySqlSimple,MySqlSimpleDbShard,MySqlSimpleTableShard,MySqlSimpleDbTableShard,SqlSvrSimple,SqlSvrSimpleDbShard,SqlSvrSimpleTableShard,SqlSvrSimpleDbTableShard
 dalTeam = dal-test-team
 appGroupId = dal-test-app-group
+```
+
+## 应用组配置
+Apollo Application：das-application-groups
+
+Name space前缀：das-ag-
+
+每个应用组创建为该application下的NS
+
+### 应用组
+每个应用组创建为das-application-groups application下的NS，将组名用于NS的名字。例如AppGroup-1， AppGroup-User。
+
+每个应用组包含以下内容：
+
+1. applicationList。属于同一AppGroup的所有App ID。之间用','分隔。一个配置项
+1. serverEnabled。是否是远程连接Das Server的方式
+1. serverGroupId。指定的server-group-id。一个配置项
+
+例如：
+
+Namespace = das-test-app-group  Collapse source
+```
+applicationList = 1000002234,1000002235
+serverEnabled = true
+serverGroupId = financial-svr-group
 ```

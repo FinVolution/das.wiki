@@ -40,6 +40,6 @@ DAS的宗旨是最小化开发人员负担，最大化开发人员效率。使�
   * [3 实体类设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E8%A1%A8%E5%AE%9E%E4%BD%93%E5%92%8C%E6%9F%A5%E8%AF%A2%E5%AE%9E%E4%BD%93%E8%AE%BE%E8%AE%A1)
 
 # DAS配置中心实现参考
-拍拍贷
+介绍了拍拍贷DAS配置定制化的方案，为希望自己做配置定制化的用户提供一个参考
 * [配置中心](https://github.com/ppdaicorp/das/wiki/定制化参考-配置中心)
 * [配置加载](https://github.com/ppdaicorp/das/wiki/定制化参考-配置加载)

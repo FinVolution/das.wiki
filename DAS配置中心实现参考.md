@@ -31,3 +31,26 @@ Apollo是目前较流行的配置中心，其配置层次结构application，Nam
 | 服务器查找表 | das-sever-lookup-table | 存放所有服务器对应的IP和Port | das-sv- |
 | 服务器组配置 | das-server-groups | 存放所有服务器组 | das-sg- |
 
+# 配置项说明
+## 数据库连接池配置
+全局唯一数据连接池配置信息
+
+Apollo Application：global-datasource-pool-config
+```
+Namespace = datasource-pool-config  Collapse source
+testWhileIdle = truetestOnBorrow = true
+testOnReturn = false
+validationQuery = "SELECT 1"
+validationInterval = 30000
+timeBetweenEvictionRunsMillis = 30000
+maxActive = 100
+minIdle = 0
+maxWait = 10000
+initialSize = 1
+removeAbandonedTimeout = 60
+removeAbandoned = true
+logAbandoned = true
+minEvictableIdleTimeMillis = 30000
+mysqlOption = rewriteBatchedStatements=true;allowMultiQueries=true;useUnicode=true;characterEncoding=UTF-8;
+sqlServeOption = sendTimeAsDateTime=false;sendStringParametersAsUnicode=false;
+```

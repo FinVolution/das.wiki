@@ -82,3 +82,96 @@ port = 3306
 dbName = order_shard_0
 driverClassName = com.mysql.jdbc.Driver
 ```
+
+## DAL Team配置
+由于逻辑数据库属于DAL Team。因此需要在Apollo上创建DAL Team的应用
+
+Apollo Application：global-das-teams
+
+Name space前缀：das-tm-
+
+每个DAL Team创建为该应用下的Namespace
+
+该DAL Team下的所有逻辑数据库配置作为该Namespace的配置项。
+
+例如：
+
+Namespace = dal-test-team
+
+```
+databaseSets = MySqlSimple,MySqlSimpleDbShard,MySqlSimpleTableShard,MySqlSimpleDbTableShard,SqlSvrSimple,SqlSvrSimpleDbShard,SqlSvrSimpleTableShard,SqlSvrSimpleDbTableShard
+MySqlSimple.provider = mysqlProvider
+MySqlSimple.entries = dal_shard_0
+MySqlSimple.dal_shard_0.type = Master
+MySqlSimple.dal_shard_0.sharding =
+MySqlSimple.dal_shard_0.datasource = dal_shard_0
+MySqlSimpleDbShard.provider = mysqlProvider
+MySqlSimpleDbShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;columns=CountryID;mod=2;
+MySqlSimpleDbShard.entries = dal_shard_0,dal_shard_1
+MySqlSimpleDbShard.dal_shard_0.type = Master
+MySqlSimpleDbShard.dal_shard_0.sharding = 0
+MySqlSimpleDbShard.dal_shard_0.datasource = dal_shard_0
+MySqlSimpleDbShard.dal_shard_1.type = Master
+MySqlSimpleDbShard.dal_shard_1.sharding = 1
+MySqlSimpleDbShard.dal_shard_1.datasource = dal_shard_1
+MySqlSimpleTableShard.provider = mysqlProvider
+MySqlSimpleTableShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;tableColumns=CityID;tableMod=4;separator=_;shardedTables=person
+MySqlSimpleTableShard.entries = dal_shard_0
+MySqlSimpleTableShard.dal_shard_0.type = Master
+MySqlSimpleTableShard.dal_shard_0.sharding =
+MySqlSimpleTableShard.dal_shard_0.datasource = dal_shard_0
+MySqlSimpleDbTableShard.provider = mysqlProvider
+MySqlSimpleDbTableShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;columns=CountryID;mod=2;tableColumns=CityID;tableMod=4;separator=_;shardedTables=person
+MySqlSimpleDbTableShard.entries = dal_shard_0,dal_shard_1
+MySqlSimpleDbTableShard.dal_shard_0.type = Master
+MySqlSimpleDbTableShard.dal_shard_0.sharding = 0
+MySqlSimpleDbTableShard.dal_shard_0.datasource = dal_shard_0
+MySqlSimpleDbTableShard.dal_shard_1.type = Master
+MySqlSimpleDbTableShard.dal_shard_1.sharding = 1
+MySqlSimpleDbTableShard.dal_shard_1.datasource = dal_shard_1
+SqlSvrSimple.provider = sqlProvider
+SqlSvrSimple.entries = sql_shard_0
+SqlSvrSimple.sql_shard_0.type = Master
+SqlSvrSimple.sql_shard_0.sharding =
+SqlSvrSimple.sql_shard_0.datasource = sql_shard_0
+SqlSvrSimpleDbShard.provider = sqlProvider
+SqlSvrSimpleDbShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;columns=CountryID;mod=2;
+SqlSvrSimpleDbShard.entries = sql_shard_0,sql_shard_1
+SqlSvrSimpleDbShard.sql_shard_0.type = Master
+SqlSvrSimpleDbShard.sql_shard_0.sharding = 0
+SqlSvrSimpleDbShard.sql_shard_0.datasource = sql_shard_0
+SqlSvrSimpleDbShard.sql_shard_1.type = Master
+SqlSvrSimpleDbShard.sql_shard_1.sharding = 1
+SqlSvrSimpleDbShard.sql_shard_1.datasource = sql_shard_1
+SqlSvrSimpleTableShard.provider = sqlProvider
+SqlSvrSimpleTableShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;tableColumns=CityID;tableMod=4;separator=_;shardedTables=person
+SqlSvrSimpleTableShard.entries = sql_shard_0
+SqlSvrSimpleTableShard.sql_shard_0.type = Master
+SqlSvrSimpleTableShard.sql_shard_0.sharding =
+SqlSvrSimpleTableShard.sql_shard_0.datasource = sql_shard_0
+SqlSvrSimpleDbTableShard.provider = sqlProvider
+SqlSvrSimpleDbTableShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;columns=CountryID;mod=2;tableColumns=CityID;tableMod=4;separator=_;shardedTables=person
+SqlSvrSimpleDbTableShard.entries = sql_shard_0,sql_shard_1
+SqlSvrSimpleDbTableShard.sql_shard_0.type = Master
+SqlSvrSimpleDbTableShard.sql_shard_0.sharding = 0
+SqlSvrSimpleDbTableShard.sql_shard_0.datasource = sql_shard_0
+SqlSvrSimpleDbTableShard.sql_shard_1.type = Master
+SqlSvrSimpleDbTableShard.sql_shard_1.sharding = 1
+SqlSvrSimpleDbTableShard.sql_shard_1.datasource = sql_shard_1
+```
+
+## 应用的逻辑数据库配置
+应用使用到的逻辑数据库需要写入该应用对应的Apollo应用下das-config NS。格式：
+
+1. 所有该应用用到的逻辑数据库名字用','隔开写入databaseSets配置项
+1. 应用所属的DAL Team写入dalTeam配置项
+1. 应用所属应用组的ID写入appGroupId
+
+例如：
+
+`Namespace = das-config  Collapse source`
+```
+databaseSets = MySqlSimple,MySqlSimpleDbShard,MySqlSimpleTableShard,MySqlSimpleDbTableShard,SqlSvrSimple,SqlSvrSimpleDbShard,SqlSvrSimpleTableShard,SqlSvrSimpleDbTableShard
+dalTeam = dal-test-team
+appGroupId = dal-test-app-group
+```

@@ -255,3 +255,57 @@ Namespace = das-sv-172.0,0.1
 9092_maxPoolSize = 200
 9092_keepAliveTime = 60
 ```
+
+## 策略配置集成
+### 公共策略存储
+Apollo 应用：das-sharding-strategies
+
+名字前缀：das-ss-
+
+策略按前缀加名字保存为公共的name space。
+
+例如策略名字为OrderRange，则实际name space为das-ss-OrderRange
+
+1. className：静态加载的策略类名
+1. dynamicSource：动态加载的Java代码。
+1. 两者不会并存
+Namespace = das-ss-OrderRange  Collapse source
+```
+isDynamic = true/false
+className = com.ppdai.das.shard.AnotherModStrategy
+或者
+className=com.ppdai.das.shard.MyStrategy
+dynamicSource = java code....
+```
+
+### 逻辑数据库策略配置
+在逻辑数据库配置中，按照策略类型存储为：
+
+1. 如果存储的是公共策略则，则按照strategyName=策略名的形式存储
+1. 原来私有策略，则按照class=策略实现类的方式存储。和一期目前做法保保持一致
+1. 策略的其他相关属性还是按照key/value的形式存储。
+
+策略样例：
+
+```
+私有策略： 
+MySqlSimpleDbShard.shardingStrategy = class=com.ppdai.das.shard.ModStrategy;columns=CountryID;mod=2;
+ 
+公共策略：
+MySqlSimpleDbShard.shardingStrategy = strategyName=das-ss-OrderRange;columns=CountryID;lowField=startDate;hightField=endDate;
+```
+## 客户端策略加载
+客户端的配置加载程序在读取逻辑数据库shardingStrategy的时候：
+
+1. 如果包含class，则为私有策略，按类名实例化策略对象
+1. 如果包含strategyName，则为公共策略，需要：
+   1. 按名字去das-sharding-strategies查找对应的name space
+   1. 如果包含className属性，则判断为静态策略， 按类名实例化策略对象
+   1. 如果包含dynamicSource，则判断为动态策略，按照调研中的办法加载
+1. 其他属性按照现在的方式作为初始化参数调用策略的初始化接口
+
+## 预定义静态策略存储
+对于通用的动态策略，建议在充分验证后，用Java类实现并放在相应的公共模块
+
+1. 如果是非拍拍贷特定策略，建议放在das-client里 package com.ppdai.das.strategy下面
+1. 如果是拍拍贷特定策略，建议放在ppdai-das-common里 package com.ppdai.das.shard下面

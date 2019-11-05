@@ -7,8 +7,19 @@ DAS客户端应用程序启动时，需要获取逻辑数据库和物理数据�
 拍拍贷内部的DAS客户端利用拍拍贷现有的Apollo环境提供了拍拍贷自身的ClientConfigureLoader实现。
 Apollo是目前较流行的配置中心，其配置层次结构application，Namespace和properties。其中application下面可以存在多个Namespace（简称NS），每个Namespace以properties的格式存放多个配置项
 
-~ 注意 ~
+**注意**
 
-Apollo公共name space的名字要求为全局唯一，为了避免冲突，所有用到namespace的地方，我们都增加das相关的前缀。
+Apollo公共name space的名字要求为全局唯一，为了避免冲突，所有用到namespace的地方，我们都增加das相关的前缀。namespace都是公有
 
 在用户配置逻辑数据库，物理数据库和创建应用的时候，DAS Console会先写自身的数据库，再向Apollo同步数据。需要创建的apollo application为：
+
+| 实体类型 | Apollo Application Name | 说明 | Name Space前缀 |
+| ----- | ----- | ----- | ----- | ----- |
+| Dal Team | global-das-teams | 存放全部的Dal Team | das-tm- |
+| MySql物理数据库配置 | global-mysql-datasource | 存储物理数据库的链接属性 | das-my- |
+| SqlServer物理数据库配置 | global-sqlserver-datasource | 存储物理数据库的链接属性 | das-ms- |
+| 分库分表策略 | das-sharding-strategies | 存放公共的分库分表策略配置 | das-ss- |
+| 应用组配置 | das-application- | 存放所有应用组配置 | das-ag- |
+| 数据连接池配置 | global-datasource-pool-config | 全局唯一数据连接池配置信息 |
+| 服务器查找表 | das-sever-lookup-table | 存放所有服务器对应的IP和Port | das-sv- |
+| 服务器组配置 | das-server-groups | 存放所有服务器组 | das-sg- |

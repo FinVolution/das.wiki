@@ -23,3 +23,8 @@ Apollo公共name space的名字要求为全局唯一，为了避免冲突，所�
 | 数据连接池配置 | global-datasource-pool-config | 全局唯一数据连接池配置信息 |
 | 服务器查找表 | das-sever-lookup-table | 存放所有服务器对应的IP和Port | das-sv- |
 | 服务器组配置 | das-server-groups | 存放所有服务器组 | das-sg- |
+
+命名规则
+apollo application和name space的名字是单词直接用-连接。例如，das-application-groups
+name space由固定前缀+实际名字组成。例如，das-my-order
+Name space中的配置项的属性名是驼峰方式。例如，applicationList

@@ -38,3 +38,8 @@ DAS的宗旨是最小化开发人员负担，最大化开发人员效率。使�
   * [1 分库分表策略设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8%E7%AD%96%E7%95%A5%E8%AE%BE%E8%AE%A1)
   * [2 Das Client整体设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E6%95%B4%E4%BD%93%E8%AE%BE%E8%AE%A1)
   * [3 实体类设计](https://github.com/ppdaicorp/das/wiki/DasClient-%E8%A1%A8%E5%AE%9E%E4%BD%93%E5%92%8C%E6%9F%A5%E8%AF%A2%E5%AE%9E%E4%BD%93%E8%AE%BE%E8%AE%A1)
+
+# DAS配置中心实现参考
+拍拍贷
+* [配置中心](https://github.com/ppdaicorp/das/wiki/定制化参考-配置中心)
+* [配置加载](https://github.com/ppdaicorp/das/wiki/%E5%AE%9A%E5%88%B6%E5%8C%96%E5%8F%82%E8%80%83-%E9%85%8D%E7%BD%AE%E5%8A%A0%E8%BD%BD)

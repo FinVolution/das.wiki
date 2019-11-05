@@ -36,8 +36,10 @@ Apollo是目前较流行的配置中心，其配置层次结构application，Nam
 全局唯一数据连接池配置信息
 
 Apollo Application：global-datasource-pool-config
+
+Namespace = datasource-pool-config
+
 ```
-Namespace = datasource-pool-config  Collapse source
 testWhileIdle = truetestOnBorrow = true
 testOnReturn = false
 validationQuery = "SELECT 1"
@@ -75,8 +77,8 @@ Name space前缀：das-ms-
 
 Namespace = das-my-order 
 ```
-userName = dev
-password = abc123
+userName = your name
+password = your pass
 host = 12.12.12.12
 port = 3306
 dbName = order_shard_0
@@ -169,7 +171,7 @@ SqlSvrSimpleDbTableShard.sql_shard_1.datasource = sql_shard_1
 
 例如：
 
-Namespace = das-config  Collapse source
+Namespace = das-config
 ```
 databaseSets = MySqlSimple,MySqlSimpleDbShard,MySqlSimpleTableShard,MySqlSimpleDbTableShard,SqlSvrSimple,SqlSvrSimpleDbShard,SqlSvrSimpleTableShard,SqlSvrSimpleDbTableShard
 dalTeam = dal-test-team
@@ -194,9 +196,9 @@ Name space前缀：das-ag-
 
 例如：
 
-Namespace = das-test-app-group  Collapse source
+Namespace = das-test-app-group
 ```
-applicationList = 1000002234,1000002235
+applicationList = 1000001,1000002
 serverEnabled = true
 serverGroupId = financial-svr-group
 ```
@@ -218,10 +220,10 @@ Name space前缀：das-sg-
 
 例如：
 
-Namespace = das-sg-financial-svr-group  Collapse source
+Namespace = das-sg-financial-svr-group
 ```
 applicationGroupList = das-test-app-group, financial-app-group
-serverList= 172.0.0.1:9090,172.0.0.1:9092,172.0.0.1:9093
+serverList= 123.0.0.1:9090,123.0.0.1:9092,123.0.0.1:9093
 ```
 
 ## 服务器查找表
@@ -243,7 +245,7 @@ Name space前缀：das-sv-
 
 例如：
 
-Namespace = das-sv-172.0,0.1
+Namespace = das-sv-123.0,0.1
 ```
 9090 = das-sg-financial-svr-group
 9090_maxPoolSize = 200

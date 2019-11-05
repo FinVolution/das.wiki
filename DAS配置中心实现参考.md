@@ -5,13 +5,20 @@
 DAS客户端应用程序启动时，需要获取逻辑数据库和物理数据库的信息来创建数据库连接池。缺省的基于das.xml和datasource.xml的获取方式在一般的场景下虽然足够使用，但存在诸多限制，例如如何区分不同环境的同名配置文件，如何防止数据库连接串泄露，如何动态修改，切换数据源等等。为解决上述问题，DAS客户端提供ClientConfigureLoader来允许用户提供自定义的配置获取方式。
 
 拍拍贷内部的DAS客户端利用拍拍贷现有的Apollo环境提供了拍拍贷自身的ClientConfigureLoader实现。
+
 Apollo是目前较流行的配置中心，其配置层次结构application，Namespace和properties。其中application下面可以存在多个Namespace（简称NS），每个Namespace以properties的格式存放多个配置项
 
-**注意**
+在用户配置逻辑数据库，物理数据库和创建应用的时候，DAS Console会先写自身的数据库，再向Apollo同步数据，将配置信息写入对应的apollo application中。
 
-Apollo公共name space的名字要求为全局唯一，为了避免冲突，所有用到namespace的地方，我们都增加das相关的前缀。namespace都是公有
+# 配置项说明
 
-在用户配置逻辑数据库，物理数据库和创建应用的时候，DAS Console会先写自身的数据库，再向Apollo同步数据。需要创建的apollo application为：
+## 命名规则
+1. Apollo公共name space的名字要求为全局唯一，为了避免冲突，所有用到namespace的地方，我们都增加das相关的前缀。namespace都是公有。
+1. apollo application和name space的名字是单词直接用-连接。例如，das-application-groups
+1. name space由固定前缀+实际名字组成。例如，das-my-order
+1. Name space中的配置项的属性名是驼峰方式。例如，applicationList
+
+## 全局配置说明
 
 | 实体类型 | Apollo Application Name | 说明 | Name Space前缀 |
 | ----- | ----- | ----- | ----- |
@@ -24,7 +31,3 @@ Apollo公共name space的名字要求为全局唯一，为了避免冲突，所�
 | 服务器查找表 | das-sever-lookup-table | 存放所有服务器对应的IP和Port | das-sv- |
 | 服务器组配置 | das-server-groups | 存放所有服务器组 | das-sg- |
 
-命名规则
-apollo application和name space的名字是单词直接用-连接。例如，das-application-groups
-name space由固定前缀+实际名字组成。例如，das-my-order
-Name space中的配置项的属性名是驼峰方式。例如，applicationList

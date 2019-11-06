@@ -52,6 +52,7 @@ DAS Client启动时如果没找到用户自定义的实现，则会缺省的使�
 `resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`
 
 ## 物理数据库配置
+下面的内容会马上进行修订，请不要参考
 ### 接口定义
 [DataSourceConfigureLocator](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DataSourceConfigureLocator.java)接口定义了客户端如何获取物理数据库配置。
 

@@ -1,4 +1,7 @@
 # Das Client集成说明
+本文介绍了如何集成DAS客户端并开始使用。DAS提供了配置集成接口，并提供了缺省配置。
+
+# Das Client缺省集成说明
 ## 简介
 本文将介绍如何从零构建一个DAS应用。
 
@@ -34,3 +37,6 @@
 我们现在可以利用DAS提供的API开始编写代码。
 
 :link: API使用请参见：[DAS Client使用说明](DasClient-使用手册)。
+
+# Das Client自定义集成说明
+[ClientConfigureLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/ClientConfigureLoader.java)定义了DAS client如何获取配置。用户可以通过提供该接口的实现，并将实现类名放入resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader文件中，系统即可自动识别

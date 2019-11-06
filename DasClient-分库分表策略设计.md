@@ -143,6 +143,7 @@ DAS在生成表达式的时候，如果遇到操作符前面包含NOT运算，�
 | IN | NOT_IN |
 | BEWTEEN | NOT_BETWEEN |
 | LIKE | NOT_LIKE |
+| IS_NULL| IS_NOT_NULL |
 
 #### 组合表达式的NOT消除规则
 * NOT (A AND B)–> NOT A OR NOT B

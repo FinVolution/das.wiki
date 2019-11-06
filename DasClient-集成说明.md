@@ -39,4 +39,10 @@
 :link: API使用请参见：[DAS Client使用说明](DasClient-使用手册)。
 
 # Das Client自定义集成说明
-[ClientConfigureLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/ClientConfigureLoader.java)定义了DAS client如何获取配置。用户可以通过提供该接口的实现，并将实现类名放入resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader文件中，系统即可自动识别
+## 接口定义
+[ClientConfigureLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/ClientConfigureLoader.java)接口定义了客户端如何获取配置。
+
+DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[XMLClientConfigLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/XMLClientConfigLoader.java)实现。
+
+如果用户希望自定义客户端配置，需要实现ClientConfigureLoader接口，并将类名放到项目的下列对应文件中：
+`resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`文件中

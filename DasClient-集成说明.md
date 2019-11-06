@@ -48,7 +48,8 @@ DAS Client启动时如果没找到用户自定义的实现，则会缺省的使�
 
 ### 自定义加载
 如果用户希望自定义客户端配置，需要实现ClientConfigureLoader接口，并将类名放到项目的下列对应文件中：
-`resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`文件中
+
+`resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`
 
 ## 物理数据库配置
 ### 接口定义
@@ -59,4 +60,5 @@ DAS Client启动时如果没找到用户自定义的实现，则会缺省的使�
 
 ### 自定义加载
 如果用户希望自定义客户端配置，需要实现DataSourceConfigureLocator接口，并将类名放到项目的下列对应文件中：
-`resources\META-INF\services\com.ppdai.das.core.DataSourceConfigureLocator`文件中
+
+`resources\META-INF\services\com.ppdai.das.core.DataSourceConfigureLocator`

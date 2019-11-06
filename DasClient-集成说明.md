@@ -39,10 +39,24 @@
 :link: API使用请参见：[DAS Client使用说明](DasClient-使用手册)。
 
 # Das Client自定义集成说明
-## 接口定义
-[ClientConfigureLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/ClientConfigureLoader.java)接口定义了客户端如何获取配置。
+## DAS客户端总体配置
+### 接口定义
+[ClientConfigureLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/ClientConfigureLoader.java)接口定义了客户端总体配置。
 
-DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[XMLClientConfigLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/XMLClientConfigLoader.java)实现。
+### 缺省实现
+DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[DefaultClientConfigLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DefaultClientConfigLoader.java)实现。
 
+### 自定义加载
 如果用户希望自定义客户端配置，需要实现ClientConfigureLoader接口，并将类名放到项目的下列对应文件中：
 `resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`文件中
+
+## 物理数据库配置
+### 接口定义
+[DataSourceConfigureLocator](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DataSourceConfigureLocator.java)接口定义了客户端如何获取物理数据库配置。
+
+### 缺省实现
+DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[DefaultDataSourceConfigureLocator](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DefaultDataSourceConfigureLocator.java)实现。
+
+### 自定义加载
+如果用户希望自定义客户端配置，需要实现DataSourceConfigureLocator接口，并将类名放到项目的下列对应文件中：
+`resources\META-INF\services\com.ppdai.das.core.DataSourceConfigureLocator`文件中

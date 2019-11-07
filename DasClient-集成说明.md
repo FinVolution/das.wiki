@@ -43,6 +43,44 @@
 ### 接口定义
 [ClientConfigureLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/ClientConfigureLoader.java)接口定义了客户端总体配置。
 
+```
+    String getAppId();
+
+    /**
+     * @return User's customized Das Client version. For logging purpose
+     */
+    String getCustomerDasClientVersion();
+
+    boolean isProxyEnabled() throws Exception;
+
+    /**
+     * @return DasConfigure for default appID
+     * @throws Exception
+     */
+    DasConfigure load() throws Exception;
+
+    /**
+     * @return DasLogger
+     * @throws Exception
+     */
+    DasLogger getDasLogger() throws Exception;
+
+    /**
+     * @return all available das server instances
+     */
+    List<DasServerInstance> getServerInstances() throws Exception;
+```
+
+接口方法含义如下：
+
+| 方法 | 含义 |
+| ----- | ----- |
+|  |  |
+
+
+
+DasConfigure
+
 ### 缺省实现
 DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[DefaultClientConfigLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DefaultClientConfigLoader.java)实现。
 
@@ -63,7 +101,7 @@ DefaultClientConfigLoader会读取项目的resources/das.xml文件和datasources
 `resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`
 
 比较麻烦的是
-DasConfigure
+
 
 DefaultTaskFactory
 参考实现：

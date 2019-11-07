@@ -98,11 +98,8 @@ DefaultClientConfigLoader会读取项目的resources/das.xml文件和datasources
 如果用户希望自定义客户端配置，需要实现ClientConfigureLoader接口，并将类名放到项目的下列对应文件中：
 
 `resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`
+自定义实现的难点在如何创建ConnectionLocator，可以参考下列的代码，用户仅需要提供自定义的DataSourceConfigureProvider即可。
 
-比较麻烦的是
-
-
-DefaultTaskFactory
 参考实现：
 
 ```

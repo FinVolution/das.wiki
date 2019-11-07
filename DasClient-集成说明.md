@@ -46,20 +46,35 @@
 ### 缺省实现
 DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[DefaultClientConfigLoader](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DefaultClientConfigLoader.java)实现。
 
+DefaultClientConfigLoader会读取项目的resources/das.xml文件和datasources.xml文件来获取逻辑数据库配置和物理数据库配置
+
+#### 缺省逻辑数据库配置das.xml
+
+示例：[das.xml](https://github.com/ppdaicorp/das/blob/master/das-client/src/test/resources/das.xml)
+
+#### 缺省物理数据库配置datasources.xml
+具体内容可以参考
+
+示例：[datasource.xml](https://github.com/ppdaicorp/das/blob/master/das-client/src/test/resources/datasource.xml)
+
 ### 自定义加载
 如果用户希望自定义客户端配置，需要实现ClientConfigureLoader接口，并将类名放到项目的下列对应文件中：
 
 `resources\META-INF\services\com.ppdai.das.core.ClientConfigureLoader`
 
-## 物理数据库配置
-下面的内容会马上进行修订，请不要参考
-### 接口定义
-[DataSourceConfigureLocator](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DataSourceConfigureLocator.java)接口定义了客户端如何获取物理数据库配置。
+比较麻烦的是
+DasConfigure
 
-### 缺省实现
-DAS Client启动时如果没找到用户自定义的实现，则会缺省的使用[DefaultDataSourceConfigureLocator](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DefaultDataSourceConfigureLocator.java)实现。
+DefaultTaskFactory
+参考实现：
 
-### 自定义加载
-如果用户希望自定义客户端配置，需要实现DataSourceConfigureLocator接口，并将类名放到项目的下列对应文件中：
-
-`resources\META-INF\services\com.ppdai.das.core.DataSourceConfigureLocator`
+```
+    private ConnectionLocator getConnectionLocator() throws Exception {
+        ConnectionLocator locator = new DefaultDalConnectionLocator();
+        Map<String, String> settings = new HashMap<>();
+        settings.put(DefaultDalConnectionLocator.DATASOURCE_CONFIG_PROVIDER,
+                PPDaiDataSourceConfigureProvider.class.getName());
+        locator.initialize(settings);
+        return locator;
+    }
+```

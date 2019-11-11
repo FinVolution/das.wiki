@@ -27,7 +27,21 @@
     <version>1.0</version>
 </dependency>
 ```
-:bulb: das-client已包含jdbc驱动，你无需手动加入。
+### :bulb: 安装驱动依赖
+
+DAS依赖一些第三方库。如果用户缺乏相关依赖，可能会导致无法编译或运行。例如MS Sqlserver的依赖很多公司可能就没有。用户可以自行搜索并安装到本地或公司的nexus repo。为了方便大家使用，我们对用到的部分容易缺失的依赖提供备份：
+
+下载[MS Server驱动包](https://github.com/ppdaicorp/das/blob/master/das-client/doc/dependency/mssql-jdbc-6.2.2.jre7.ctrip.jar)和[MySQL驱动包](https://github.com/ppdaicorp/das/blob/master/das-client/doc/dependency/ojdbc6-11.2.0.4.jar)。假定copy到本地D:\目录下，
+
+分别将这2个驱动文件install到本地repo的命令如下：
+```shell
+mvn install:install-file -DgroupId=com.microsoft.sqlserver -DartifactId=mssql-jdbc -Dversion=6.2.2.jre7.ctrip -Dpackaging=jar -Dfile=d:\mssql-jdbc-6.2.2.jre7.ctrip.jar
+```
+```shell
+mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.4 -Dpackaging=jar -Dfile=d:\ojdbc6-11.2.0.4.jar
+```
+
+添加DAL Client 依赖
 
 将步骤2生成的`das.xml`和`datasource.xml`文件拷贝到工程的`resources`目录。
 

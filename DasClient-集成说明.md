@@ -96,7 +96,7 @@ DasConfig主要的功能是提供DAS所需逻辑数据库配置和各种帮助�
 | 方法 | 含义 | 缺省实现 |
 | ----- | ----- | ----- |
 | DasLogger | DAS内部调用的日志接口 | DefaultLogger |
-| ConnectionLocator | 获取Connection的工厂类 | DefaultConnectionLocator |
+| ConnectionLocator | 获取Connection的工厂类 | [DefaultConnectionLocator](https://github.com/ppdaicorp/das/blob/master/das-client/src/main/java/com/ppdai/das/core/DefaultConnectionLocator.java) |
 | TaskFactory | JDBC层数据库操作实现的工厂类 | DefaultTaskFactory |
 | DatabaseSelector | 数据库选择器 | DefaultDatabaseSelector |
 

@@ -12,6 +12,8 @@ DAS单元测试所用的数据库schema文件分别参见：
 1. [测试用MySQL数据库脚本](https://github.com/ppdaicorp/das/blob/master/das-client/src/test/resources/db-schema/mysql-setup.sql)
 2. [测试用SQLServer数据库脚本](https://github.com/ppdaicorp/das/blob/master/das-client/src/test/resources/db-schema/sqlserver-setup.sql)。
 
+[单元测试入口](https://github.com/ppdaicorp/das/blob/master/das-client/src/test/java/com/ppdai/das/AllTests.java)
+
 ### 2. 在das-console中配置物理数据库和逻辑数据库，并生成`das.xml`和`datasource.xml`文件
 在das-console中创建das项目，然后将步骤1构建的数据库信息配置到物理数据库和逻辑数据库。配置完成后，生成并下载`das.xml`和`datasource.xml`文件至本地。
 

@@ -10,7 +10,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; 3、das-console-managerr-default 依赖 das-console-manager 这个jar包
 
-## 二、安装项目
+## 二、创建数据库
 &nbsp;&nbsp;&nbsp;&nbsp; 在MySQL上创建一个数据库。例如名字为`dal_test_3`的数据库。
 
 ## 三、安装项目

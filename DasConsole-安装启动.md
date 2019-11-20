@@ -14,8 +14,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp; 在MySQL上创建一个数据库。例如名字为`dal_test_3`的数据库。
 
 ## 三、安装项目
-&nbsp;&nbsp;&nbsp;&nbsp; 1、https://github.com/ppdaicorp/das/releases 下载 das-client的2.2.2版本，并放到本地maven仓库
-mvn install:install-file -DgroupId=com.microsoft.sqlserver -DartifactId=mssql-jdbc -Dversion=6.2.2.jre7.ctrip -Dpackaging=jar -Dfile=d:\mssql-jdbc-6.2.2.jre7.ctrip.jar
+&nbsp;&nbsp;&nbsp;&nbsp; 1、https://github.com/ppdaicorp/das/releases 下载das-client的2.2.2版本，并运行命令放到本地maven仓库，例如下载到D盘，并运行如下命令：
+
+```xml
+mvn install:install-file -DgroupId=com.ppdai.das -DartifactId=das-client -Dversion=2.2.2 -Dpackaging=jar -Dfile=d:\das-client-2.2.2.jar
+```
 
 &nbsp;&nbsp;&nbsp;&nbsp; 2、在das-console-manager目录下运行 mvn clean install -Dmaven.test.skip=true
 

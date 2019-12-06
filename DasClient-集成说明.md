@@ -33,7 +33,7 @@ DAS单元测试所用的数据库schema文件分别参见：
     <version>1.0</version>
 </dependency>
 ```
-### :bulb: 安装驱动依赖
+### :bulb: 安装JDBC驱动和其他依赖
 
 DAS依赖一些第三方库。如果用户缺乏相关依赖，可能会导致无法编译或运行。例如MS Sqlserver的依赖很多公司可能就没有。用户可以自行搜索并安装到本地或公司的nexus repo。为了方便大家使用，我们对用到的部分容易缺失的依赖提供备份：
 
@@ -49,6 +49,10 @@ mvn install:install-file -DgroupId=com.microsoft.sqlserver -DartifactId=mssql-jd
 mvn install:install-file -DgroupId=mysql -DartifactId=mysql-connector-java -Dversion=6.2.2.jre7.ctrip -Dpackaging=jar -Dfile=d:\mysql-connector-java-5.1.38.jar
 
 mvn install:install-file -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.4 -Dpackaging=jar -Dfile=d:\ojdbc6-11.2.0.4.jar
+```
+如果有发现`javax.persistence:persistence-api`无法从maven仓库得到，请同样方式从[这里](https://github.com/ppdaicorp/das/blob/master/das-client/doc/dependency/persistence-api-1.0.2.jar)下载到本地install：
+```shell
+mvn install:install-file -DgroupId=javax.persistence -DartifactId=persistence-api -Dversion=1.0.2 -Dpackaging=jar -Dfile=d:\persistence-api-1.0.2.jar
 ```
 
 将步骤2生成的`das.xml`和`datasource.xml`文件拷贝到工程的`resources`目录。

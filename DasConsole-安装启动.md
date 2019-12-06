@@ -24,7 +24,7 @@ mvn install:install-file -DgroupId=com.ppdai.das -DartifactId=das-client -Dversi
 
 &nbsp;&nbsp;&nbsp;&nbsp; 3、在das-console-manager-default目录下运行 mvn clean package -Dmaven.test.skip=true
 
-&nbsp;&nbsp;&nbsp;&nbsp; 4、springboot 命令 启动jar包  java -jar das-console-manager-default-XXX(版本号).jar
+&nbsp;&nbsp;&nbsp;&nbsp; 4、springboot 命令 启动jar包  java -jar das-console-manager-default-1.0.0-SNAPSHOT.jar
 
 # 四、配置初始化
 

@@ -30,7 +30,7 @@ DAS单元测试所用的数据库schema文件分别参见：
 <dependency>
     <groupId>com.ppdai.das</groupId>
     <artifactId>das-client</artifactId>
-    <version>1.0</version>
+    <version>2.2.3</version>
 </dependency>
 ```
 ### :bulb: 安装JDBC驱动和其他依赖

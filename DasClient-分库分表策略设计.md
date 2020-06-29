@@ -95,6 +95,19 @@
 ### AdvancedModStrategy
 预定义的基于取模算法的分库分表策略。支持所有的表达式类型。如果表达式是可以精确确定分片列值的范围的=, in, between，则取范围中所有分片的合集，否则返回所有分片。
 
+#### 属性配置：
+| 属性 | 说明 |
+| ------ | ------- |
+| shardByDb | 是否分库。值为`true`或`false`|
+| shardByTable | 是否分表。值为`true`或`false`|
+| shardedTables | 需分表的表名，以逗号分隔。譬如填写`aTable,bTable`就说明这个库里面只有`aTable`和`bTable`需要分表|
+| separator | 分表表名和序号的分隔符，譬如aTable**_**0,aTable**_**1...那么separator就是下划线`_`|
+| mod | 分库的取模数，譬如配置为`10`就是分库以10取模|
+| tableMod | 分表的取模数，譬如配置为`10`就是分表以10取模|
+| columns | 分库的取模的列名字，譬如配置为`userID`就是userID取模分库|
+| tableColumns | 分表的取模的列名字，譬如配置为`customerID`就是customerID取模分表|
+这些属性除了_shardByDb_和_shardByTable_必填，其他需根据分库分表配置特点选择配置。譬如，只分库不分表的话，_separator_，_tableMod_和_tableColumns_不需要配；只分表不分库的话，_mod_和_columns_不需要配；
+
 ### HintsStrategy
 预定义的基于用户直接指定分片值的方式进行分片操作的策略。目前只支持指定库或表的分片值，暂时不支持同时指定多个分片。
 

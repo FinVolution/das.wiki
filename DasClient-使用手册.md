@@ -451,3 +451,45 @@ List<Person> plistx = dao.execute(() -> {
     return plist;
 });
 ```
+------
+##### 支持注解声明式`@DasTransactional(logicDbName = "logicDBName")`事务方法
+示例：
+包含input参数：
+```java
+@Service
+public class MyService {
+ 
+    @DasTransactional(logicDbName = "logicDBName")
+    public void execute() {
+        //DAS的操作
+    }
+...
+}
+```
+同时支持单元测试情景下的自动回滚，例如：
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration(classes = {
+     DasTransactionalEnabler.class, //需要注入此bean
+     AnnotationAwareAspectJAutoProxyCreator.class, //需要注入此bean，等价于XML中声明<aop:aspectj-autoproxy/>
+     DasTest.class, 
+     DaoBean.class})
+@SpringBootTest
+public class DasTest  {
+    @Autowired
+    DaoBean daoBean;
+
+    @Test
+    public void test() throws SQLException {
+        daoBean.foo();
+    }
+}
+
+@Component
+public class DaoBean {
+
+    @DasTransactional(logicDbName = DB_NAME, rollback = true) //foo方法中的数据操作都会被自动rollback
+    public void foo() throws SQLException {
+        //DAS的操作
+    }
+}
+```

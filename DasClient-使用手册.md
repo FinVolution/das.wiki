@@ -453,8 +453,8 @@ List<Person> plistx = dao.execute(() -> {
 ```
 ------
 ##### 支持注解声明式`@DasTransactional(logicDbName = "logicDBName")`事务方法
+`@DasTransactional`需要在Spring容器环境下才能工作。
 示例：
-包含input参数：
 ```java
 @Service
 public class MyService {
@@ -467,6 +467,7 @@ public class MyService {
 }
 ```
 同时支持单元测试情景下的自动回滚，例如：
+```java
 @RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration(classes = {
      DasTransactionalEnabler.class, //需要注入此bean

@@ -453,7 +453,7 @@ List<Person> plistx = dao.execute(() -> {
 ```
 ------
 ##### 支持注解声明式`@DasTransactional(logicDbName = "logicDBName")`事务方法
-`@DasTransactional`需要在Spring容器环境下才能工作。
+`@DasTransactional`需要在Spring容器环境下才能工作，此注解需修饰Spring bean内定义的方法。
 示例：
 ```java
 @Service

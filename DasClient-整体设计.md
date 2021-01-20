@@ -9,10 +9,10 @@ DAS的核心组件指的是DAS的通用项目。核心组件包括所有的核�
 * das-server。以代理方式实现数据库操作的服务器。
 
 ## 集成组件
-DAS的集成组件主要是指DAS在拍拍贷落地需要提供的集成逻辑。包括如何读取当前app id，如何获取逻辑数据库配置，物理数据库配置，如何写log等等。包括：
+DAS的集成组件主要是指DAS在信也科技落地需要提供的集成逻辑。包括如何读取当前app id，如何获取逻辑数据库配置，物理数据库配置，如何写log等等。包括：
 
-* ppdai-das-client。为das-client在拍拍贷环境获取相关配置
-* ppdai-das-server。为das-server在拍拍贷环境获取相关配置
+* ppdai-das-client。为das-client在信也科技环境获取相关配置
+* ppdai-das-server。为das-server在信也科技环境获取相关配置
 总体关系如下：
 
 ![components](https://github.com/ppdaicorp/das/blob/master/das-client/doc/img/component_design.png)

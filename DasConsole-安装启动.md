@@ -2,6 +2,9 @@
 #### 在开始之前，您最少需要一台安装有JDK1.8的JAVA环境，一台安装有MySql的Windows或Linux服务器。
 #### das-console 是一个基于springboot的web项目，以jar包运行，提供支持第三方配置中心等扩展服务。
 
+快速启动可以直接使用打好的jar
+https://github.com/ppdaicorp/das/releases/tag/das-console2.0.0
+
 ## 一、获取 das-console的源码
 
 &nbsp;&nbsp;&nbsp;&nbsp; 1、git clone https://github.com/ppdaicorp/das.git

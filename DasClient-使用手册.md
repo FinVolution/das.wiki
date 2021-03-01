@@ -12,7 +12,7 @@
 ```java
 DasClient dao = DasClientFactory.getClient("logicDbName");
 ```
-你也可以参考[Sample spring boot工程详解](http://git.ppdaicorp.com/das/client/wikis/sample-spring-boot%E5%B7%A5%E7%A8%8B%E8%AF%A6%E8%A7%A3)中的代码，将`DasClient`配置成Spring bean。
+你也可以参考[Sample spring boot工程详解](https://github.com/ppdaicorp/das/wiki/Sample-spring-boot%E5%B7%A5%E7%A8%8B%E8%AF%A6%E8%A7%A3)中的代码，将`DasClient`配置成Spring bean。
 
 ### 数据库操作
 获得指定逻辑数据库的dao后，即可对数据库进行操作。操作按照参数可以分三种类型：
